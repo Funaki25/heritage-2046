@@ -1,0 +1,11 @@
+.git
+.github
+.husky
+.next
+node_modules
+coverage
+coverage-artifacts
+.env*
+*.md
+Dockerfile
+docker-compose.yml

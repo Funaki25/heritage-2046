@@ -1,0 +1,10 @@
+services:
+  musee:
+    build: .
+    image: heritage-2046:local
+    ports:
+      - "3000:3000"
+    # Clé du copilote : à mettre dans un fichier .env (jamais commité).
+    env_file:
+      - path: .env
+        required: false
