@@ -4,7 +4,6 @@ import {
   MeshStandardMaterial,
   PlaneGeometry,
   SRGBColorSpace,
-  type Texture,
 } from "three";
 import type { Oeuvre, Salle } from "@/domain/types";
 import { EPOQUES } from "@/ui/palette";
@@ -117,5 +116,3 @@ export function creerRessourcesCadres(): RessourcesCadres {
     },
   };
 }
-
-export type { Texture };
