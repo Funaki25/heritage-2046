@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { VisiteProvider } from "@/domain/VisiteProvider";
+import { CLASSE_SIGNALETIQUE } from "@/ui/Panneau";
 import { Veilleuse } from "@/ui/sentinelle/Veilleuse";
 
 export const metadata: Metadata = {
@@ -11,11 +12,14 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-6 py-12">
-      <Link href="/" className="underline">
+    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-6 py-12">
+      <Link href="/" className="self-start text-texte-doux underline hover:text-texte">
         ← Retour au musée
       </Link>
-      <h1 className="text-3xl font-semibold">Sentinelle des vitrines</h1>
+      <header className="flex flex-col gap-2">
+        <p className={CLASSE_SIGNALETIQUE}>Héritage 2046 · Ctrl+Alt+Lab</p>
+        <h1 className="text-4xl font-semibold tracking-tight">Sentinelle des vitrines</h1>
+      </header>
       <VisiteProvider>
         <Veilleuse />
       </VisiteProvider>
