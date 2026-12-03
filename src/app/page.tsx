@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { REGISTRE } from "@/domain/registre/donnees";
 import { SALLES } from "@/domain/salles";
 import { ControleRegistre } from "@/ui/registre/ControleRegistre";
@@ -24,6 +25,11 @@ export default function Home() {
         </ol>
       </nav>
       <ControleRegistre entrees={REGISTRE} />
+      <p>
+        <Link href="/sentinelle" className="underline">
+          La Veilleuse : la sentinelle qui protège nos vitrines
+        </Link>
+      </p>
     </main>
   );
 }

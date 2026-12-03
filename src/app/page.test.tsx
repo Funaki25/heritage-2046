@@ -27,4 +27,12 @@ describe("page d'accueil", () => {
     );
     expect(screen.getByRole("button", { name: "Peut-on s'y fier ?" })).toBeInTheDocument();
   });
+
+  it("mène à la page de la Veilleuse", () => {
+    render(<Home />);
+    expect(screen.getByRole("link", { name: /La Veilleuse/ })).toHaveAttribute(
+      "href",
+      "/sentinelle",
+    );
+  });
 });
