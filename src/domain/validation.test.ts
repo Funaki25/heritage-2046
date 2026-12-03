@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { oeuvreTest } from "./fixtures";
-import { compterMots, MOTS_MAX_RESUME, validerOeuvre } from "./validation";
+import { compterMots, MOTS_MAX_RESUME_COURT, validerOeuvre } from "./validation";
 
 describe("compterMots", () => {
   it("compte les mots en ignorant les espaces multiples", () => {
@@ -14,12 +14,22 @@ describe("validerOeuvre", () => {
     expect(validerOeuvre(oeuvreTest())).toEqual([]);
   });
 
-  it("refuse un résumé trop long", () => {
-    const resume = Array.from({ length: MOTS_MAX_RESUME + 1 }, () => "mot").join(" ");
-    const erreurs = validerOeuvre(oeuvreTest({ resume }));
+  it("refuse un résumé court de plus de 60 mots (cartel)", () => {
+    const resumeCourt = Array.from({ length: MOTS_MAX_RESUME_COURT + 1 }, () => "mot").join(" ");
+    const erreurs = validerOeuvre(oeuvreTest({ resumeCourt }));
     expect(erreurs).toEqual([
-      expect.objectContaining({ champ: "resume", message: "61 mots (maximum 60)" }),
+      expect.objectContaining({ champ: "resumeCourt", message: "61 mots (maximum 60)" }),
     ]);
+  });
+
+  it("accepte un résumé long d'une centaine de mots (panneau détaillé)", () => {
+    const resume = Array.from({ length: 100 }, () => "mot").join(" ");
+    expect(validerOeuvre(oeuvreTest({ resume }))).toEqual([]);
+  });
+
+  it("exige un statut et un résumé court", () => {
+    const erreurs = validerOeuvre(oeuvreTest({ statut: " ", resumeCourt: "" }));
+    expect(erreurs.map((e) => e.champ)).toEqual(["statut", "resumeCourt"]);
   });
 
   it("refuse une année hors de la salle", () => {

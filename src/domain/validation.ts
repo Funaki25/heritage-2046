@@ -1,7 +1,7 @@
 import { anneeDansSalle, infoSalle } from "./salles";
 import type { Oeuvre } from "./types";
 
-export const MOTS_MAX_RESUME = 60;
+export const MOTS_MAX_RESUME_COURT = 60;
 
 export type ErreurFiche = { oeuvreId: string; champ: string; message: string };
 
@@ -10,7 +10,15 @@ export function compterMots(texte: string): number {
   return t === "" ? 0 : t.split(/\s+/).length;
 }
 
-const CHAMPS_TEXTE = ["id", "titre", "resume", "importance", "action2026"] as const;
+const CHAMPS_TEXTE = [
+  "id",
+  "statut",
+  "titre",
+  "resume",
+  "resumeCourt",
+  "importance",
+  "action2026",
+] as const;
 const CHAMPS_IMAGE = ["src", "alt", "credit", "licence"] as const;
 
 /** Vérifie une fiche d'œuvre selon les règles du brief. */
@@ -26,9 +34,9 @@ export function validerOeuvre(oeuvre: Oeuvre): ErreurFiche[] {
     if (oeuvre.image[champ].trim() === "") ajouter(`image.${champ}`, "champ obligatoire vide");
   }
 
-  const mots = compterMots(oeuvre.resume);
-  if (mots > MOTS_MAX_RESUME) {
-    ajouter("resume", `${mots} mots (maximum ${MOTS_MAX_RESUME})`);
+  const mots = compterMots(oeuvre.resumeCourt);
+  if (mots > MOTS_MAX_RESUME_COURT) {
+    ajouter("resumeCourt", `${mots} mots (maximum ${MOTS_MAX_RESUME_COURT})`);
   }
 
   if (!anneeDansSalle(oeuvre.annee, oeuvre.salle)) {
