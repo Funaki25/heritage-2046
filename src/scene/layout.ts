@@ -180,8 +180,10 @@ export function genererMurs(zones: readonly Zone[] = ZONES): Mur[] {
   return zones.flatMap((zone) => {
     const murs = mursLateraux(zone);
     if (!zone.couloir) {
-      murs.push(...murTransversal(zone, zone.zDebut, "avant", zone !== premiere));
-      murs.push(...murTransversal(zone, zone.zFin, "fond", zone !== derniere));
+      murs.push(
+        ...murTransversal(zone, zone.zDebut, "avant", zone !== premiere),
+        ...murTransversal(zone, zone.zFin, "fond", zone !== derniere),
+      );
     }
     return murs;
   });
