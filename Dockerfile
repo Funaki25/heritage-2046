@@ -20,6 +20,7 @@ ENV NODE_ENV=production \
 COPY --from=dependencies /app/node_modules ./node_modules
 COPY package.json package-lock.json next.config.ts tsconfig.json ./
 COPY public ./public
+COPY content ./content
 COPY src ./src
 RUN npm run build
 
