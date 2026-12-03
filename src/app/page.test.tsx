@@ -16,4 +16,15 @@ describe("page d'accueil", () => {
       "Imaginé (2027-2046) : fiction assumée",
     ]);
   });
+
+  it("affiche le chiffre du registre et son contrôle Data Detective", () => {
+    render(<Home />);
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Registre des collections" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "13 œuvres exposées (résultat à vérifier)",
+    );
+    expect(screen.getByRole("button", { name: "Peut-on s'y fier ?" })).toBeInTheDocument();
+  });
 });

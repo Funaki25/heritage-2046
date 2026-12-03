@@ -1,4 +1,6 @@
+import { REGISTRE } from "@/domain/registre/donnees";
 import { SALLES } from "@/domain/salles";
+import { ControleRegistre } from "@/ui/registre/ControleRegistre";
 
 export default function Home() {
   return (
@@ -21,6 +23,7 @@ export default function Home() {
           ))}
         </ol>
       </nav>
+      <ControleRegistre entrees={REGISTRE} />
     </main>
   );
 }
