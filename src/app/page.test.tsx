@@ -23,7 +23,7 @@ describe("page d'accueil", () => {
       screen.getByRole("heading", { level: 2, name: "Registre des collections" }),
     ).toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent(
-      "13 œuvres exposées (résultat à vérifier)",
+      "25 œuvres exposées (résultat à vérifier)",
     );
     expect(screen.getByRole("button", { name: "Peut-on s'y fier ?" })).toBeInTheDocument();
   });
