@@ -18,6 +18,7 @@ import {
   type EntreeRegistre,
 } from "@/domain/registre/registre";
 import { infoSalle } from "@/domain/salles";
+import { CLASSE_BOUTON, CLASSE_PANNEAU, CLASSE_SIGNALETIQUE } from "../Panneau";
 import { abonner, enregistrerJournal, lireBrut, lireBrutServeur } from "./stockage";
 
 const formatDate = new Intl.DateTimeFormat("fr-FR", {
@@ -40,14 +41,19 @@ export function ControleRegistre({ entrees }: Readonly<Props>) {
   const resultat = resultatAffiche(journal, anomalies, correction.avant, correction.apres);
 
   return (
-    <section aria-labelledby={`${idPanneau}-titre`} className="flex flex-col gap-3">
-      <h2 id={`${idPanneau}-titre`} className="text-xl font-semibold">
-        Registre des collections
-      </h2>
+    <section aria-labelledby={`${idPanneau}-titre`} className={CLASSE_PANNEAU}>
+      <header className="flex flex-col gap-1">
+        <p className={CLASSE_SIGNALETIQUE}>Hall d&apos;entrée · Data Detective</p>
+        <h2 id={`${idPanneau}-titre`} className="text-xl font-semibold">
+          Registre des collections
+        </h2>
+      </header>
       <output className="block text-lg">
-        <strong>{resultat.valeur}</strong> œuvres exposées{" "}
+        <strong className="text-3xl">{resultat.valeur}</strong> œuvres exposées{" "}
         {correction.ecart > 0 && (
-          <span>({resultat.fiable ? "résultat contrôlé" : "résultat à vérifier"})</span>
+          <span className={resultat.fiable ? "text-texte-doux" : "text-encours"}>
+            ({resultat.fiable ? "résultat contrôlé" : "résultat à vérifier"})
+          </span>
         )}
       </output>
       <button
@@ -55,12 +61,15 @@ export function ControleRegistre({ entrees }: Readonly<Props>) {
         aria-expanded={ouvert}
         aria-controls={idPanneau}
         onClick={() => setOuvert(!ouvert)}
-        className="self-start rounded border px-3 py-1 underline-offset-2 hover:underline focus-visible:outline-2"
+        className={CLASSE_BOUTON}
       >
         Peut-on s&apos;y fier ?
       </button>
       {ouvert && (
-        <div id={idPanneau} className="flex flex-col gap-6 rounded border p-4">
+        <div
+          id={idPanneau}
+          className="flex flex-col gap-6 rounded-lg border border-bordure bg-fond p-4"
+        >
           <Sources entrees={entrees} correction={correction} rejoue={rejoue} />
           <Rejouer correction={correction} rejoue={rejoue} onRejouer={() => setRejoue(true)} />
           {rejoue && correction.ecart > 0 && (
@@ -88,8 +97,8 @@ function Sources({
         <strong>Règle de calcul :</strong> {REGLE_CALCUL}
       </p>
       <div className="overflow-x-auto">
-        <table className="w-full text-left text-sm">
-          <caption className="text-left">
+        <table className="w-full text-left text-sm [&_td]:border-t [&_td]:border-bordure [&_td]:py-1 [&_td]:pr-3 [&_th]:pr-3 [&_th]:pb-1 [&_th]:text-texte-doux">
+          <caption className="pb-2 text-left text-texte-doux">
             Données sources : registre des collections ({entrees.length} lignes)
           </caption>
           <thead>
@@ -106,7 +115,10 @@ function Sources({
             {entrees.map((e, i) => {
               const original = ecartees.get(e.id);
               return (
-                <tr key={e.id} className={rejoue && original ? "font-semibold" : undefined}>
+                <tr
+                  key={e.id}
+                  className={rejoue && original ? "font-semibold text-encours" : undefined}
+                >
                   <td>{i + 1}</td>
                   <td>{e.titre}</td>
                   <td>{e.annee}</td>
@@ -134,11 +146,7 @@ function Rejouer({
       <p>
         <strong>Règle de contrôle :</strong> {REGLE_CONTROLE}
       </p>
-      <button
-        type="button"
-        onClick={onRejouer}
-        className="self-start rounded border px-3 py-1 focus-visible:outline-2"
-      >
+      <button type="button" onClick={onRejouer} className={CLASSE_BOUTON}>
         Rejouer le contrôle des doublons
       </button>
       <div aria-live="polite">
@@ -224,14 +232,14 @@ function FormulaireDecision({
         aria-invalid={erreur !== null}
         aria-describedby={erreur ? `${id}-erreur` : undefined}
         rows={2}
-        className="rounded border p-2"
+        className="rounded-md border border-bordure bg-panneau p-2"
       />
       {erreur && (
-        <p id={`${id}-erreur`} role="alert">
+        <p id={`${id}-erreur`} role="alert" className="text-alerte">
           {erreur}
         </p>
       )}
-      <button type="submit" className="self-start rounded border px-3 py-1 focus-visible:outline-2">
+      <button type="submit" className={CLASSE_BOUTON}>
         Enregistrer la décision
       </button>
     </form>
