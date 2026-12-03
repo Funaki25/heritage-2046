@@ -29,7 +29,7 @@ const formatDate = new Intl.DateTimeFormat("fr-FR", {
 type Props = { entrees: readonly EntreeRegistre[] };
 
 /** Data Detective : le chiffre « œuvres exposées », sa preuve et la décision de l'utilisateur. */
-export function ControleRegistre({ entrees }: Props) {
+export function ControleRegistre({ entrees }: Readonly<Props>) {
   const idPanneau = useId();
   const [ouvert, setOuvert] = useState(false);
   const [rejoue, setRejoue] = useState(false);
@@ -44,12 +44,12 @@ export function ControleRegistre({ entrees }: Props) {
       <h2 id={`${idPanneau}-titre`} className="text-xl font-semibold">
         Registre des collections
       </h2>
-      <p role="status" className="text-lg">
+      <output className="block text-lg">
         <strong>{resultat.valeur}</strong> œuvres exposées{" "}
         {correction.ecart > 0 && (
           <span>({resultat.fiable ? "résultat contrôlé" : "résultat à vérifier"})</span>
         )}
-      </p>
+      </output>
       <button
         type="button"
         aria-expanded={ouvert}
