@@ -43,6 +43,12 @@ Ne **jamais** ajouter de `sonar-project.properties` ni d'exclusion SonarCloud : 
 
 `validerOeuvre()` (`src/domain/validation.ts`) applique les règles du brief : champs remplis, texte alternatif, résumé de 60 mots maximum, année dans la période de la salle, source obligatoire pour les faits réels.
 
+### Ajouter l'image d'une œuvre
+
+1. Déposer le fichier dans `public/images/<id>.webp` (`<id>` = l'`id` de la fiche), 1024 px de large au maximum. Format 3:2 conseillé : sinon l'image est recadrée au centre, jamais déformée.
+2. Dans `content/oeuvres.json`, remplir `image.src` (`"/images/<id>.webp"`), `image.credit` et `image.licence` (image libre de droits uniquement).
+3. `npm run dev` puis `/visite` : le tableau remplace l'aplat « Image à venir ». Si le chemin est faux, l'aplat reste affiché : vérifier le nom du fichier.
+
 ## Secrets
 
 Le dépôt est **public**. Aucune clé dans le code : les clés vont dans `.env` (ignoré par Git) en local, et dans les variables d'environnement de l'hébergeur en production. Trivy cherche les secrets à chaque scan.
