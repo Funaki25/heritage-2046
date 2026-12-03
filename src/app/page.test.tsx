@@ -35,4 +35,12 @@ describe("page d'accueil", () => {
       "/sentinelle",
     );
   });
+
+  it("propose d'entrer dans le musée 3D", () => {
+    render(<Home />);
+    expect(screen.getByRole("link", { name: "Entrer dans le musée 3D" })).toHaveAttribute(
+      "href",
+      "/visite",
+    );
+  });
 });

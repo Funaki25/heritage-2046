@@ -11,6 +11,12 @@ export default function Home() {
         Le musée des réussites de l&apos;Humanité, de 2006 à 2046. Nos souvenirs du futur
         s&apos;effacent : visitez-les avant qu&apos;ils disparaissent.
       </p>
+      <Link
+        href="/visite"
+        className="self-start rounded bg-black px-4 py-2 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2"
+      >
+        Entrer dans le musée 3D
+      </Link>
       <nav aria-label="Salles du musée">
         <ol className="flex flex-col gap-2">
           {SALLES.map((salle) => (

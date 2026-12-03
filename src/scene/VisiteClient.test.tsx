@@ -1,0 +1,58 @@
+import { act, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { ETAT_INITIAL } from "@/domain/store";
+import { VisiteProvider } from "@/domain/VisiteProvider";
+import type { MuseeProps } from "./Musee";
+import { VisiteClient } from "./VisiteClient";
+
+// WebGL n'existe pas dans jsdom : on remplace la 3D par un double qui expose ses rappels.
+const rappels: { props?: MuseeProps } = {};
+vi.mock("next/dynamic", () => ({
+  default: () =>
+    function MuseeDouble(props: MuseeProps) {
+      rappels.props = props;
+      return <div data-testid="musee-3d" />;
+    },
+}));
+
+describe("VisiteClient", () => {
+  it("affiche le mode d'emploi et le bouton qui capture la souris", () => {
+    render(
+      <VisiteProvider>
+        <VisiteClient />
+      </VisiteProvider>,
+    );
+    expect(screen.getByRole("heading", { name: "Comment visiter" })).toBeInTheDocument();
+    const bouton = screen.getByRole("button", { name: "Entrer dans le musée" });
+    expect(rappels.props?.declencheur).toBe(`#${bouton.id}`);
+    expect(screen.getByTestId("musee-3d")).toBeInTheDocument();
+  });
+
+  it("masque le mode d'emploi pendant la visite et le réaffiche avec Échap", () => {
+    render(
+      <VisiteProvider>
+        <VisiteClient />
+      </VisiteProvider>,
+    );
+    act(() => rappels.props?.onEntrer?.());
+    expect(screen.queryByRole("heading", { name: "Comment visiter" })).toBeNull();
+    act(() => rappels.props?.onSortir?.());
+    expect(screen.getByRole("heading", { name: "Comment visiter" })).toBeInTheDocument();
+  });
+
+  it("annonce où se trouve le visiteur", () => {
+    const { unmount } = render(
+      <VisiteProvider>
+        <VisiteClient />
+      </VisiteProvider>,
+    );
+    expect(screen.getByRole("status")).toHaveTextContent("Entrée ou couloir");
+    unmount();
+    render(
+      <VisiteProvider etatInitial={{ ...ETAT_INITIAL, salle: "imagine" }}>
+        <VisiteClient />
+      </VisiteProvider>,
+    );
+    expect(screen.getByRole("status")).toHaveTextContent("Salle Imaginé");
+  });
+});
