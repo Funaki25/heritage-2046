@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { anneeDansSalle, infoSalle, salleSuivante, sallePrecedente, SALLES } from "./salles";
+import {
+  anneeDansSalle,
+  infoSalle,
+  OEUVRES_PAR_SALLE,
+  salleSuivante,
+  sallePrecedente,
+  SALLES,
+} from "./salles";
 import type { Salle } from "./types";
 
 describe("salles", () => {
@@ -32,6 +39,10 @@ describe("salles", () => {
     expect(anneeDansSalle(2026, "encours")).toBe(true);
     expect(anneeDansSalle(2036, "imagine")).toBe(true);
     expect(anneeDansSalle(2036.5, "imagine")).toBe(false);
+  });
+
+  it("prévoit 8 œuvres par salle, soit 24 au total", () => {
+    expect(OEUVRES_PAR_SALLE * SALLES.length).toBe(24);
   });
 
   it("refuse une salle inconnue", () => {

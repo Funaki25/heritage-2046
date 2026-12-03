@@ -5,9 +5,12 @@ export function oeuvreTest(surcharge: Partial<Oeuvre> = {}): Oeuvre {
   return {
     id: "crispr",
     salle: "realise",
+    statut: "Réalisé",
     annee: 2012,
     titre: "CRISPR-Cas9",
-    resume: "Des ciseaux moléculaires pour modifier l'ADN avec précision.",
+    resume:
+      "Des ciseaux moléculaires qui coupent l'ADN à un endroit précis. Emmanuelle Charpentier et Jennifer Doudna décrivent la méthode en 2012.",
+    resumeCourt: "Des ciseaux moléculaires pour modifier l'ADN avec précision.",
     importance: "Ouvre la voie à la thérapie génique.",
     action2026: "Premiers traitements autorisés.",
     image: {

@@ -15,7 +15,7 @@ export const SALLES: readonly InfoSalle[] = [
   { id: "imagine", nom: "Imaginé", debut: 2027, fin: 2046, fiction: true },
 ];
 
-export const OEUVRES_PAR_SALLE = 4;
+export const OEUVRES_PAR_SALLE = 8;
 
 export function infoSalle(salle: Salle): InfoSalle {
   const info = SALLES.find((s) => s.id === salle);
