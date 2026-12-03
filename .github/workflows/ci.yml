@@ -60,8 +60,12 @@ jobs:
   sonar:
     name: Quality Gate SonarCloud
     needs: qualite
-    # Les PR venant de forks n'ont pas accès au secret SONAR_TOKEN.
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    # Les PR venant de forks et de Dependabot n'ont pas accès au secret SONAR_TOKEN.
+    # Leurs changements sont scannés par l'usine Toyota après fusion dans main.
+    if: >-
+      github.event_name == 'pull_request'
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
