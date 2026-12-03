@@ -1,0 +1,17 @@
+name: "TPS Challenge — Appel de l'usine qualité"
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: read
+jobs:
+  tps-challenge:
+    uses: Haingue/nuitdelinfo2026/.github/workflows/quality.yml@v1
+    with:
+      team-name: "MM Restaurant"
+      identity-hash: "46339315012208279a782f8361984402fc37b75eddac22bdfaf6298492f9cf0e"
+      sonar-org: "funaki25"
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

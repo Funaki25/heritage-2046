@@ -6,3 +6,6 @@ coverage
 coverage-artifacts
 package-lock.json
 next-env.d.ts
+
+# Fichier d'appel Toyota : vérifié par hash, ne jamais reformater
+.github/workflows/appeler-tps-challenge.yml
