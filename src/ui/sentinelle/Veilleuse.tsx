@@ -10,6 +10,8 @@ import {
   type Mesure,
 } from "@/domain/sentinelle";
 import { useVisiteApi } from "@/domain/VisiteProvider";
+import { EPOQUES, THEME } from "../palette";
+import { CLASSE_BOUTON, CLASSE_PANNEAU, CLASSE_SIGNALETIQUE } from "../Panneau";
 
 const LUMIERE_MAX_JAUGE = 250;
 const INTERVALLE_MS = 1000;
@@ -40,11 +42,14 @@ export function Veilleuse({ graine }: Props) {
   }, [alerte, api]);
 
   return (
-    <section aria-labelledby="veilleuse-titre" className="flex flex-col gap-4">
-      <h2 id="veilleuse-titre" className="text-2xl font-semibold">
-        La Veilleuse (2040)
-      </h2>
-      <p>
+    <section aria-labelledby="veilleuse-titre" className={CLASSE_PANNEAU}>
+      <header className="flex flex-col gap-1">
+        <p className={CLASSE_SIGNALETIQUE}>Salle Imaginé · fiction · 2040</p>
+        <h2 id="veilleuse-titre" className="text-2xl font-semibold">
+          La Veilleuse
+        </h2>
+      </header>
+      <p className="text-texte-doux">
         Une borne fine posée à côté de la vitrine de la base lunaire, au fond de la salle Imaginé.
         Elle mesure la lumière et l&apos;humidité autour de la maquette : trop de lumière décolore
         les matériaux, un air trop sec ou trop humide les fissure ou les fait moisir. Elle protège
@@ -76,11 +81,11 @@ export function Veilleuse({ graine }: Props) {
       </div>
 
       <Courbe mesures={etat.mesures} />
-      <p className="text-sm">Mesures en direct depuis {etat.t} s</p>
+      <p className="text-sm text-texte-doux">Mesures en direct depuis {etat.t} s</p>
 
       {alerte && (
-        <div role="alert" className="rounded border-2 border-red-700 bg-red-50 p-3 text-red-900">
-          <p className="font-semibold">Alerte : la vitrine est en danger.</p>
+        <div role="alert" className="rounded-lg border-2 border-alerte bg-fond p-4">
+          <p className="font-semibold text-alerte">Alerte : la vitrine est en danger.</p>
           <ul className="list-disc pl-5">
             {raisons.map((r) => (
               <li key={r}>{r}</li>
@@ -93,7 +98,7 @@ export function Veilleuse({ graine }: Props) {
       <button
         type="button"
         onClick={() => setEtat(declencherDepassement)}
-        className="self-start rounded border px-3 py-1 focus-visible:outline-2"
+        className={CLASSE_BOUTON}
       >
         Simuler un dépassement
       </button>
@@ -115,9 +120,10 @@ type JaugeProps = Readonly<{
 function Jauge({ id, libelle, unite, valeur, max, seuil, low, high }: JaugeProps) {
   const optimum = low === undefined ? high / 2 : (low + high) / 2;
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex flex-col gap-1 rounded-lg border border-bordure bg-fond p-3">
       <label htmlFor={id}>
-        {libelle} : <strong>{Math.round(valeur)}</strong> {unite} ({seuil})
+        {libelle} : <strong className="text-imagine">{Math.round(valeur)}</strong> {unite}{" "}
+        <span className="text-texte-doux">({seuil})</span>
       </label>
       <meter
         id={id}
@@ -144,24 +150,38 @@ function Courbe({ mesures }: Readonly<{ mesures: Mesure[] }>) {
 
   return (
     <figure className="flex flex-col gap-1">
-      <svg viewBox={`0 0 ${largeur} ${hauteur}`} className="h-24 w-full border" aria-hidden="true">
-        <line x1={0} x2={largeur} y1={ySeuil} y2={ySeuil} stroke="#b91c1c" strokeDasharray="4 3" />
+      <svg
+        viewBox={`0 0 ${largeur} ${hauteur}`}
+        preserveAspectRatio="none"
+        className="h-24 w-full rounded-lg border border-bordure bg-fond"
+        aria-hidden="true"
+      >
+        <line
+          x1={0}
+          x2={largeur}
+          y1={ySeuil}
+          y2={ySeuil}
+          stroke={THEME.alerte}
+          strokeDasharray="4 3"
+        />
         <polyline
           points={trace((m) => m.lumiere, LUMIERE_MAX_JAUGE)}
           fill="none"
-          stroke="#b45309"
+          stroke={EPOQUES.imagine.accent}
           strokeWidth={2}
+          vectorEffect="non-scaling-stroke"
         />
         <polyline
           points={trace((m) => m.humidite, 100)}
           fill="none"
-          stroke="#1d4ed8"
+          stroke={THEME.texteDoux}
           strokeWidth={2}
+          vectorEffect="non-scaling-stroke"
         />
       </svg>
-      <figcaption className="text-sm">
-        Courbe des 60 dernières secondes : lumière en orange, humidité en bleu, seuil de lumière en
-        pointillés rouges.
+      <figcaption className="text-sm text-texte-doux">
+        Courbe des 60 dernières secondes : lumière en cyan, humidité en gris clair, seuil de lumière
+        en pointillés rouges.
       </figcaption>
     </figure>
   );
@@ -177,7 +197,7 @@ function Vitrine({ alerte }: Readonly<{ alerte: boolean }>) {
           : "Vitrine protégée : la maquette de la base lunaire est visible"
       }
       className={`flex h-32 items-center justify-center rounded border-4 motion-safe:transition-all motion-safe:duration-700 ${
-        alerte ? "border-red-900 bg-neutral-900" : "border-sky-300 bg-sky-50"
+        alerte ? "border-alerte bg-fond" : "border-imagine bg-imagine-doux"
       }`}
     >
       <span
