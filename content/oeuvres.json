@@ -1,0 +1,428 @@
+[
+  {
+    "id": "iphone",
+    "salle": "realise",
+    "statut": "Réalisé",
+    "annee": 2007,
+    "titre": "Le premier iPhone",
+    "resume": "Le 9 janvier 2007, à San Francisco, Steve Jobs présente l'iPhone : un seul appareil réunit téléphone, baladeur musical et accès à Internet. Son grand écran tactile se pilote avec plusieurs doigts, sans stylet ni clavier physique. Les ventes débutent en juin 2007 aux États-Unis, puis à la fin de l'année en France. En 2008, l'App Store permet à des développeurs du monde entier de proposer leurs applications. Photographier, s'orienter, payer ou apprendre passent peu à peu par la poche. Cette révolution pose aussi des questions sur le temps d'écran, la vie privée, la réparabilité et l'extraction des métaux nécessaires à la fabrication.",
+    "resumeCourt": "Le 9 janvier 2007, Apple présente un appareil qui réunit téléphone, baladeur et accès à Internet, piloté au doigt sur un grand écran tactile. Les ventes débutent en juin aux États-Unis.",
+    "importance": "Il a contribué à faire du smartphone un objet quotidien et à déplacer le web dans la poche.",
+    "action2026": "Prolongez la vie de votre téléphone : réparez-le avant de le remplacer.",
+    "image": {
+      "src": "",
+      "alt": "Un premier iPhone posé face à l'écran",
+      "credit": "",
+      "licence": ""
+    },
+    "source": "https://apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/"
+  },
+  {
+    "id": "bitcoin",
+    "salle": "realise",
+    "statut": "Réalisé",
+    "annee": 2009,
+    "titre": "La naissance du Bitcoin",
+    "resume": "En octobre 2008, en pleine crise financière, un auteur sous le pseudonyme Satoshi Nakamoto publie la description d'une monnaie électronique sans banque centrale. Le 3 janvier 2009, le réseau démarre avec son premier bloc. Chaque transaction est inscrite dans un registre partagé, la chaîne de blocs, vérifié par des ordinateurs répartis dans le monde. Le nombre total de bitcoins est limité à 21 millions. L'identité de son créateur reste inconnue. L'idée a inspiré des milliers de projets, mais le bitcoin reste très volatil, sert aussi à des usages frauduleux et son mécanisme de validation consomme beaucoup d'électricité.",
+    "resumeCourt": "Décrit en 2008 sous le pseudonyme Satoshi Nakamoto, le réseau Bitcoin démarre le 3 janvier 2009 avec son premier bloc. Il permet d'échanger de la valeur sans banque centrale.",
+    "importance": "Il a popularisé la chaîne de blocs. Sa volatilité et sa consommation d'énergie restent très débattues.",
+    "action2026": "Avant d'utiliser une technologie, comparez ce qu'elle apporte et ce qu'elle coûte.",
+    "image": {
+      "src": "",
+      "alt": "Représentation d'un réseau de blocs chaînés",
+      "credit": "",
+      "licence": ""
+    },
+    "source": "https://cryptoslate.com/guides/when-was-bitcoin-invented/"
+  },
+  {
+    "id": "crispr",
+    "salle": "realise",
+    "statut": "Réalisé",
+    "annee": 2012,
+    "titre": "CRISPR, les ciseaux génétiques",
+    "resume": "CRISPR est à l'origine un système de défense que des bactéries utilisent contre les virus. En 2012, Emmanuelle Charpentier et Jennifer Doudna montrent qu'on peut le programmer : un petit ARN guide la protéine Cas9 jusqu'à l'endroit choisi de l'ADN, qu'elle coupe. La méthode, plus simple et plus rapide que les précédentes, se répand dans les laboratoires du monde entier. Elle leur vaut le prix Nobel de chimie en 2020. En 2023, un premier traitement fondé sur CRISPR est autorisé contre la drépanocytose et la bêta-thalassémie. La modification d'embryons humains soulève en revanche de graves questions éthiques.",
+    "resumeCourt": "En 2012, Emmanuelle Charpentier et Jennifer Doudna montrent comment couper l'ADN à un endroit choisi grâce au système CRISPR-Cas9. Leur travail reçoit le prix Nobel de chimie en 2020.",
+    "importance": "Modifier le vivant devient bien plus précis et accessible, avec de grands espoirs médicaux et des questions éthiques.",
+    "action2026": "Informez-vous et prenez part aux débats de bioéthique.",
+    "image": {
+      "src": "",
+      "alt": "Illustration d'une double hélice d'ADN coupée en un point précis",
+      "credit": "",
+      "licence": ""
+    },
+    "source": "https://www.nobelprize.org/prizes/chemistry/2020/press-release/"
+  },
+  {
+    "id": "falcon9-atterrissage",
+    "salle": "realise",
+    "statut": "Réalisé",
+    "annee": 2015,
+    "titre": "La fusée qui revient se poser",
+    "resume": "Pendant des décennies, la plupart des fusées sont perdues après un seul lancement. Le 21 décembre 2015, une Falcon 9 de SpaceX décolle de Floride avec onze satellites. Après avoir poussé sa charge vers l'orbite, son premier étage fait demi-tour, rallume ses moteurs et se pose debout près de son site de départ, à Cap Canaveral. C'est une première pour un vol orbital. En 2016, un étage réussit à se poser sur une barge en mer, puis en 2017 un étage déjà utilisé repart. La réutilisation permet de réduire le coût d'accès à l'espace et d'augmenter le rythme des lancements, ce qui pose aussi la question de l'encombrement des orbites.",
+    "resumeCourt": "Le 21 décembre 2015, après avoir envoyé des satellites vers l'orbite, le premier étage d'une fusée Falcon 9 de SpaceX revient se poser debout en Floride. La réutilisation des fusées devient une réalité.",
+    "importance": "Réutiliser un étage peut réduire le coût d'accès à l'orbite.",
+    "action2026": "Informez-vous sur les débris spatiaux et l'usage durable des orbites.",
+    "image": {
+      "src": "",
+      "alt": "Un premier étage de fusée posé à la verticale sur ses pieds",
+      "credit": "",
+      "licence": ""
+    },
+    "source": "https://www.space.com/31420-spacex-rocket-landing-success.html",
+    "objet3d": "Booster vertical posé sur ses pieds d'atterrissage"
+  },
+  {
+    "id": "bristlecone",
+    "salle": "realise",
+    "statut": "Réalisé",
+    "annee": 2018,
+    "titre": "Bristlecone, une puce de 72 qubits",
+    "resume": "Le 5 mars 2018, les chercheurs de Google présentent Bristlecone, un processeur quantique expérimental de 72 qubits supraconducteurs disposés en grille. Un qubit est l'unité d'information d'un ordinateur quantique. En ajouter beaucoup ne suffit pas : il faut aussi limiter les erreurs, très fréquentes, lors des calculs et de la lecture. Bristlecone sert de banc d'essai pour étudier ces erreurs et la montée en taille. L'annonce illustre la course que se livrent alors plusieurs entreprises et laboratoires. En 2019, Google annonce avec une autre puce, Sycamore, avoir réalisé un calcul spécialisé hors de portée pratique des superordinateurs, une affirmation qui sera discutée.",
+    "resumeCourt": "En mars 2018, Google présente Bristlecone, un processeur quantique expérimental de 72 qubits. Il sert à étudier les erreurs et la façon d'agrandir ces machines, au cœur d'une course mondiale.",
+    "importance": "Augmenter le nombre de qubits tout en maîtrisant les erreurs est un défi central du calcul quantique.",
+    "action2026": "Découvrez les qubits avec un simulateur en ligne.",
+    "image": {
+      "src": "",
+      "alt": "Une puce quantique dorée dans son support",
+      "credit": "",
+      "licence": ""
+    },
+    "source": "https://research.google/blog/a-preview-of-bristlecone-googles-new-quantum-processor/",
+    "objet3d": "Puce dorée et métallique entourée d'un réseau de nœuds lumineux"
+  },
+  {
+    "id": "vaccins-arnm",
+    "salle": "realise",
+    "statut": "Réalisé",
+    "annee": 2020,
+    "titre": "Les vaccins à ARN messager",
+    "resume": "Un vaccin à ARN messager apporte aux cellules une notice temporaire pour fabriquer une protéine du virus. Le système immunitaire apprend alors à la reconnaître. Cet ARN ne modifie pas l'ADN et il est ensuite détruit. En décembre 2020, moins d'un an après l'identification du coronavirus, les premières injections autorisées commencent. Cette rapidité repose sur des décennies de recherche, notamment les travaux de Katalin Karikó et Drew Weissman, qui ont appris à rendre l'ARN mieux toléré par l'organisme. Ils reçoivent le prix Nobel de médecine en 2023. La technique est aujourd'hui étudiée contre d'autres maladies, dont des cancers.",
+    "resumeCourt": "En 2020, les premiers vaccins à ARN messager contre la Covid-19 sont déployés en un temps record. Ils s'appuient sur des découvertes de Katalin Karikó et Drew Weissman, récompensées par le prix Nobel de médecine en 2023.",
+    "importance": "Des années de recherche fondamentale ont permis de répondre vite à une pandémie.",
+    "action2026": "Soutenez la recherche et vérifiez vos informations de santé.",
+    "image": {
+      "src": "",
+      "alt": "Illustration d'un brin d'ARN messager",
+      "credit": "",
+      "licence": ""
+    },
+    "source": "https://www.nobelprize.org/prizes/medicine/2023/press-release/"
+  },
+  {
+    "id": "ingenuity",
+    "salle": "realise",
+    "statut": "Réalisé",
+    "annee": 2021,
+    "titre": "Un hélicoptère vole sur Mars",
+    "resume": "Voler sur Mars est un défi : l'atmosphère y représente environ un pour cent de celle de la Terre et offre très peu d'appui. Arrivé avec le rover Perseverance en février 2021, Ingenuity pèse moins de deux kilogrammes. Le 19 avril, il s'élève à environ trois mètres, reste en l'air une quarantaine de secondes puis se pose. C'est le premier vol motorisé et contrôlé sur une autre planète. Prévu pour cinq essais, il en réalise 72 et sert d'éclaireur au rover. Sa mission s'achève en janvier 2024, après des dommages à une pale.",
+    "resumeCourt": "Le 19 avril 2021, le petit hélicoptère Ingenuity de la NASA réalise le premier vol motorisé et contrôlé d'un aéronef sur une autre planète.",
+    "importance": "L'exploration d'autres mondes peut désormais se faire aussi par les airs.",
+    "action2026": "Découvrez les images publiques des missions spatiales.",
+    "image": {
+      "src": "",
+      "alt": "L'hélicoptère Ingenuity au-dessus du sol martien",
+      "credit": "",
+      "licence": ""
+    },
+    "source": "https://nasa.gov/press-release/nasa-s-ingenuity-mars-helicopter-succeeds-in-historic-first-flight"
+  },
+  {
+    "id": "chatgpt",
+    "salle": "realise",
+    "statut": "Réalisé",
+    "annee": 2022,
+    "titre": "ChatGPT : l'IA conversationnelle grand public",
+    "resume": "Le 30 novembre 2022, OpenAI ouvre au public ChatGPT, un assistant avec lequel on converse en langage courant. Les grands modèles de langage existaient déjà, comme GPT-3 en 2020, mais cette interface simple les met à la portée de tous. Le succès est fulgurant et d'autres assistants suivent rapidement. Ils aident à rédiger, traduire, résumer, programmer ou apprendre. Leurs réponses peuvent toutefois être fausses tout en paraissant convaincantes. Leur essor ouvre des débats sur l'emploi, l'école, le droit d'auteur, la protection des données et la consommation d'énergie des centres de calcul.",
+    "resumeCourt": "Le 30 novembre 2022, OpenAI ouvre ChatGPT au public. Les grands modèles de langage existaient déjà, mais cette interface de discussion les fait connaître au plus grand nombre.",
+    "importance": "Écrire, coder et chercher de l'information changent, avec des risques d'erreur et de dépendance.",
+    "action2026": "Utilisez l'IA en vérifiant ses réponses.",
+    "image": {
+      "src": "",
+      "alt": "Une fenêtre de discussion entre une personne et une IA",
+      "credit": "",
+      "licence": ""
+    },
+    "source": "https://openai.com/index/chatgpt/"
+  },
+  {
+    "id": "neupulse",
+    "salle": "encours",
+    "statut": "En cours",
+    "annee": 2026,
+    "titre": "Neupulse, un bracelet issu de la recherche sur les tics",
+    "resume": "Le syndrome de Gilles de la Tourette provoque des tics moteurs et vocaux, souvent dès l'enfance. Des chercheurs de l'Université de Nottingham ont étudié une idée simple : de légères impulsions électriques appliquées à un nerf du poignet pourraient aider le cerveau à freiner ces tics. Dans un essai mené auprès de 121 personnes, les tics ont diminué d'environ 25 %. En 2026, l'entreprise Neupulse lance le Neupulse C, présenté comme un appareil de bien-être destiné au calme et à la détente. La version médicale, Neupulse M, doit encore franchir les étapes réglementaires. Les résultats varient d'une personne à l'autre.",
+    "resumeCourt": "Issu de travaux de l'Université de Nottingham, Neupulse stimule doucement un nerf du poignet. Le Neupulse C, lancé en 2026, est vendu comme appareil de bien-être. La version médicale, Neupulse M, suit encore son parcours réglementaire.",
+    "importance": "Une piste sans médicament pour le syndrome de Gilles de la Tourette, encore à valider comme dispositif médical.",
+    "action2026": "Informez-vous sur ce syndrome pour combattre les idées reçues.",
+    "image": {
+      "src": "",
+      "alt": "Un bracelet connecté porté au poignet",
+      "credit": "",
+      "licence": ""
+    },
+    "source": "https://www.nottingham.ac.uk/news/new-wrist-stimulation-device-is-bringing-relief-for-people-with-tourettes"
+  },
+  {
+    "id": "vaccin-cancer",
+    "salle": "encours",
+    "statut": "En cours",
+    "annee": 2026,
+    "titre": "Des vaccins personnalisés contre le cancer",
+    "resume": "Chaque tumeur porte ses propres mutations. Le vaccin intismeran autogene, développé par Moderna et Merck, est fabriqué pour un patient donné à partir de l'analyse de sa tumeur. Son ARN messager apprend au système immunitaire à reconnaître jusqu'à 34 cibles propres au cancer. Il est associé au pembrolizumab, une immunothérapie. Dans un essai de phase 3 chez des personnes opérées d'un mélanome à haut risque, cette association a réduit de 42 % le risque de rechute ou de décès par rapport à l'immunothérapie seule. Le recul reste insuffisant pour conclure sur la survie globale, et ce résultat ne vaut pas pour tous les cancers.",
+    "resumeCourt": "Un vaccin à ARNm conçu pour chaque patient, associé à une immunothérapie, a réduit de 42 % le risque de rechute ou de décès dans un essai de phase 3 sur le mélanome opéré.",
+    "importance": "Le traitement s'adapte à la tumeur de chacun. Le résultat concerne un cancer précis, avec l'immunothérapie.",
+    "action2026": "Participez aux dépistages recommandés et soutenez la recherche.",
+    "image": {
+      "src": "",
+      "alt": "Illustration de cellules immunitaires attaquant une tumeur",
+      "credit": "",
+      "licence": ""
+    },
+    "source": "https://www.aacr.org/blog/2026/10/26/from-promise-to-proof-personalized-melanoma-mrna-vaccine-delivers-phase-iii-success/"
+  },
+  {
+    "id": "satellites-ia",
+    "salle": "encours",
+    "statut": "En cours",
+    "annee": 2026,
+    "titre": "Des satellites qui analysent avec l'IA",
+    "resume": "Un satellite d'observation produit d'énormes quantités d'images, dont beaucoup sont masquées par les nuages. Les envoyer toutes au sol prend du temps. Le petit satellite Φsat-2 de l'Agence spatiale européenne, lancé en août 2024, embarque des programmes d'intelligence artificielle qui analysent les images directement en orbite. Ils peuvent trier les vues exploitables, repérer des incendies, détecter des navires ou signaler des pollutions marines. Seules les informations utiles ont alors besoin d'être transmises en priorité. Sa phase scientifique a débuté en 2025. C'est une démonstration technologique qui prépare des satellites capables d'alerter plus vite les secours et les scientifiques.",
+    "resumeCourt": "Le petit satellite européen Φsat-2, lancé en 2024, traite des images directement en orbite : il écarte les nuages et peut repérer incendies, navires ou pollution marine.",
+    "importance": "Envoyer l'information utile plutôt que toutes les images peut accélérer la réaction.",
+    "action2026": "Explorez les images d'observation de la Terre en accès libre.",
+    "image": {
+      "src": "",
+      "alt": "Un petit satellite observant la Terre",
+      "credit": "",
+      "licence": ""
+    },
+    "source": "https://www.esa.int/Applications/Observing_the_Earth/Phsat-2/Phsat-2_begins_science_phase_for_AI_Earth_images"
+  },
+  {
+    "id": "riemann",
+    "salle": "encours",
+    "statut": "Réalisé en 2026, compréhension en cours",
+    "annee": 2026,
+    "titre": "L'hypothèse de Riemann démontrée avec une IA",
+    "resume": "Formulée par Bernhard Riemann en 1859, cette hypothèse concerne les zéros d'une fonction mathématique, la fonction zêta, étroitement liés à la répartition des nombres premiers. Elle affirme que les zéros dits non triviaux sont tous alignés sur une même droite. Elle figurait parmi les sept problèmes du millénaire. Le 20 novembre 2026, Levent Alpöge publie une preuve obtenue avec l'IA Claude, écrite en Lean, un langage qui permet à un ordinateur de vérifier chaque étape. Les communautés Lean et Mathlib la certifient correcte. Les mathématiciens doivent encore en tirer une démonstration lisible et comprendre les idées qu'elle contient.",
+    "resumeCourt": "Le 20 novembre 2026, le mathématicien Levent Alpöge publie une preuve obtenue avec l'IA Claude, sous forme de code Lean. Les communautés Lean et Mathlib la certifient correcte. Une version lisible par des humains reste à construire.",
+    "importance": "Un problème ouvert depuis 1859 est tranché, ce qui pose la question de comprendre une preuve écrite par une machine.",
+    "action2026": "Curiosité : découvrez Lean et la preuve assistée par ordinateur.",
+    "image": {
+      "src": "",
+      "alt": "La spirale de la fonction zêta et sa droite critique",
+      "credit": "",
+      "licence": ""
+    },
+    "source": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
+  },
+  {
+    "id": "roadster-volant",
+    "salle": "encours",
+    "statut": "En cours",
+    "annee": 2026,
+    "titre": "Le Tesla Roadster qui décolle",
+    "resume": "Le 15 octobre 2026, Tesla dévoile une démonstration inhabituelle : un prototype de son nouveau Roadster quitte brièvement le sol grâce à des propulseurs à air comprimé. L'image évoque les voitures volantes de la science-fiction. L'entreprise annonce une production à partir de 2028. Le chemin reste long : le vol n'est pas autorisé sur la voie publique et la commercialisation de cette fonction est encore éloignée. Cette œuvre invite à distinguer une démonstration spectaculaire d'une technologie disponible. Elle pose aussi des questions sur la sécurité des passants, le bruit, la réglementation et l'utilité d'un tel véhicule face aux besoins quotidiens.",
+    "resumeCourt": "Le 15 octobre 2026, Tesla montre un prototype de Roadster capable de s'élever brièvement grâce à des propulseurs à air comprimé. La production est annoncée pour 2028 et le vol n'est pas autorisé sur route.",
+    "importance": "Une démonstration spectaculaire qui interroge la sécurité et l'utilité des voitures volantes.",
+    "action2026": "Pour vos trajets, regardez d'abord les mobilités sobres.",
+    "image": {
+      "src": "",
+      "alt": "Une voiture de sport en l'air au-dessus d'une piste",
+      "credit": "",
+      "licence": ""
+    },
+    "source": "https://www.dezeen.com/2026/10/16/tesla-launches-flying-roadster-concept-car/"
+  },
+  {
+    "id": "ressources-lunaires",
+    "salle": "encours",
+    "statut": "En cours",
+    "annee": 2026,
+    "titre": "À la recherche de l'eau sur la Lune",
+    "resume": "Près du pôle sud de la Lune, le fond de certains cratères ne reçoit jamais la lumière du Soleil. Le froid extrême pourrait y avoir conservé de la glace d'eau depuis des milliards d'années. Des observations, dont l'impact de la sonde LCROSS en 2009, ont déjà signalé de l'eau. Sa quantité, sa forme et sa répartition restent à préciser. La mission chinoise Chang'e-7 est conçue pour l'étudier, et d'autres programmes visent la même région. Cette eau pourrait un jour servir à boire, à respirer ou à produire du carburant. Son exploitation pose la question du partage des ressources spatiales.",
+    "resumeCourt": "Plusieurs programmes étudient le pôle sud lunaire, où de la glace d'eau pourrait se cacher dans des cratères jamais éclairés. La mission chinoise Chang'e-7 est conçue pour la chercher.",
+    "importance": "Cette eau pourrait un jour aider à vivre sur la Lune. Sa quantité exploitable reste inconnue.",
+    "action2026": "Intéressez-vous aux règles qui encadrent les ressources spatiales.",
+    "image": {
+      "src": "",
+      "alt": "Le pôle sud de la Lune et ses cratères dans l'ombre",
+      "credit": "",
+      "licence": ""
+    },
+    "source": "https://www.planetary.org/space-missions/change-7"
+  },
+  {
+    "id": "robot-iron",
+    "salle": "encours",
+    "statut": "En cours",
+    "annee": 2026,
+    "titre": "IRON, le robot humanoïde de XPENG",
+    "resume": "IRON est un robot humanoïde conçu par le constructeur automobile chinois XPENG. Haut d'environ 1,70 m, il doit pouvoir évoluer dans des lieux pensés pour les humains. Un premier exemplaire sort de la ligne de production en septembre 2026, et la version finale est dévoilée en novembre. Selon l'entreprise, il fonctionne sans opérateur à distance. La production en série est annoncée pour janvier 2027, avec de premiers postes dans les magasins de la marque. Ses capacités réelles devront être observées dans la durée. Son arrivée ouvre des discussions sur la sécurité, la collecte de données et l'avenir de certains métiers.",
+    "resumeCourt": "En novembre 2026, le constructeur chinois XPENG présente la version finale d'IRON, environ 1,70 m. La production en série est annoncée pour janvier 2027, avec de premiers postes dans les magasins de la marque.",
+    "importance": "Les robots humanoïdes passent du laboratoire vers des essais en conditions réelles.",
+    "action2026": "Débattez de la place des robots au travail.",
+    "image": {
+      "src": "",
+      "alt": "Un robot humanoïde debout dans un magasin",
+      "credit": "",
+      "licence": ""
+    },
+    "source": "https://www.talkandroid.com/536581-xpeng-iron-humanoid-robot-news/"
+  },
+  {
+    "id": "traite-haute-mer",
+    "salle": "encours",
+    "statut": "En cours",
+    "annee": 2026,
+    "titre": "Un traité pour protéger la haute mer",
+    "resume": "La haute mer, située au-delà des eaux nationales, représente environ les deux tiers de l'océan. Elle abrite une vie encore mal connue et restait très peu protégée. Après des années de négociations, un accord est adopté en 2023 sous l'égide des Nations unies. La soixantième ratification, en septembre 2025, déclenche son entrée en vigueur le 17 janvier 2026. Il permet notamment de créer des aires marines protégées, d'évaluer l'impact de certaines activités, d'encadrer le partage des ressources génétiques marines et d'aider les pays en développement. L'essentiel reste à faire : mettre en place ses institutions, désigner les zones à protéger et faire respecter les règles.",
+    "resumeCourt": "Le 17 janvier 2026, le traité sur la haute mer entre en vigueur. Les pays qui l'ont ratifié disposent d'un cadre pour protéger la biodiversité au-delà des eaux nationales, notamment par des aires marines protégées.",
+    "importance": "Un cadre international contraignant couvre la biodiversité d'une immense partie de la planète. Son efficacité dépendra de son application.",
+    "action2026": "Informez-vous sur la position de votre pays et soutenez la protection de l'océan.",
+    "image": {
+      "src": "",
+      "alt": "Une baleine nageant en pleine mer",
+      "credit": "",
+      "licence": ""
+    },
+    "source": "https://oceans-and-fisheries.ec.europa.eu/news/high-seas-treaty-enters-force-milestone-ocean-conservation-2026-01-16_en"
+  },
+  {
+    "id": "energie-propre",
+    "salle": "imagine",
+    "statut": "Imaginé",
+    "annee": 2028,
+    "titre": "L'énergie propre accessible à tous",
+    "resume": "En 2028, l'accès à une électricité propre, fiable et abordable devient universel. Dans les villages éloignés, des mini-réseaux solaires avec stockage remplacent les générateurs diesel et les lampes à pétrole. Les grandes régions s'échangent leurs surplus grâce à des lignes renforcées. Les cliniques conservent les vaccins au froid, les écoles restent éclairées le soir et les ateliers locaux se développent. La cuisson propre réduit les fumées dans les maisons. Cette réussite vient autant de la technique que du financement partagé et de la formation de techniciens sur place. Il reste à recycler batteries et panneaux dans de bonnes conditions.",
+    "resumeCourt": "En 2028, chaque foyer dispose d'une électricité propre et abordable, grâce aux renouvelables, au stockage et à des réseaux partagés.",
+    "importance": "Santé, éducation et activités locales progressent partout.",
+    "action2026": "Réduisez vos consommations inutiles dès maintenant.",
+    "image": {
+      "src": "",
+      "alt": "Village éclairé la nuit par des énergies renouvelables",
+      "credit": "",
+      "licence": ""
+    }
+  },
+  {
+    "id": "nanorobots",
+    "salle": "imagine",
+    "statut": "Imaginé",
+    "annee": 2030,
+    "titre": "Les nanorobots soignent de l'intérieur",
+    "resume": "En 2030, des machines mille fois plus fines qu'un cheveu circulent dans le corps de patients volontaires. Guidées par des signaux externes, elles repèrent des cellules malades et y déposent leur traitement, puis se dégradent sans laisser de trace. Les doses nécessaires diminuent et certains effets indésirables se font plus rares. Les médecins suivent chaque intervention et le patient peut la refuser. Tout n'est pas guéri : cette technique concerne encore quelques maladies précises. Les débats portent sur la sécurité à long terme, la protection des données de santé et l'accès équitable, pour que ce progrès ne soit pas réservé à quelques-uns.",
+    "resumeCourt": "En 2030, des machines microscopiques livrent un traitement directement aux cellules malades, sous contrôle médical.",
+    "importance": "Des traitements plus ciblés et moins d'effets indésirables.",
+    "action2026": "Soutenez la recherche en santé et son encadrement éthique.",
+    "image": {
+      "src": "",
+      "alt": "Vue imaginaire de nanorobots dans un vaisseau sanguin",
+      "credit": "",
+      "licence": ""
+    }
+  },
+  {
+    "id": "villes-autonomes",
+    "salle": "imagine",
+    "statut": "Imaginé",
+    "annee": 2032,
+    "titre": "Les villes presque autonomes",
+    "resume": "En 2032, plusieurs quartiers pionniers produisent une grande part de leur électricité sur leurs toits et partagent le surplus avec leurs voisins. L'eau de pluie est récupérée, les eaux usées sont traitées sur place et les biodéchets nourrissent des fermes urbaines. Des capteurs sobres aident à détecter les fuites, sans surveiller les habitants. Les décisions importantes sont prises en assemblées de quartier. Cette autonomie reste partielle : les villes échangent toujours avec les campagnes, qui fournissent l'essentiel de la nourriture. En cas de tempête ou de coupure, les écoles et les centres de soins continuent pourtant de fonctionner.",
+    "resumeCourt": "En 2032, des quartiers produisent une grande part de leur énergie, recyclent leur eau et cultivent une partie de leur nourriture.",
+    "importance": "Les villes résistent mieux aux crises et pèsent moins sur la planète.",
+    "action2026": "Participez à un jardin partagé ou à un projet d'énergie citoyenne.",
+    "image": {
+      "src": "",
+      "alt": "Ville imaginaire aux toits couverts de panneaux et de jardins",
+      "credit": "",
+      "licence": ""
+    }
+  },
+  {
+    "id": "transport-aerien-electrique",
+    "salle": "imagine",
+    "statut": "Imaginé",
+    "annee": 2035,
+    "titre": "Le transport aérien électrique pour tous",
+    "resume": "En 2035, de petits appareils électriques à décollage vertical relient des villages de montagne, des îles et des zones isolées aux hôpitaux. Ils transportent en priorité des patients, des soignants et des médicaments, puis des passagers à un tarif comparable à celui des transports publics. Leurs batteries se rechargent avec une électricité majoritairement renouvelable. Plus silencieux que les hélicoptères, ils suivent des couloirs définis avec les habitants. Le train, le bus et le vélo restent la base des déplacements quotidiens, car voler consomme davantage d'énergie. Les gros avions long-courriers, eux, n'ont pas encore trouvé de solution entièrement électrique.",
+    "resumeCourt": "En 2035, des appareils électriques silencieux relient les territoires isolés aux services de santé et aux villes voisines.",
+    "importance": "Le désenclavement progresse avec moins d'émissions locales.",
+    "action2026": "Demandez des transports accessibles dans votre territoire.",
+    "image": {
+      "src": "",
+      "alt": "Appareil électrique imaginaire atterrissant près d'un village",
+      "credit": "",
+      "licence": ""
+    }
+  },
+  {
+    "id": "fusion",
+    "salle": "imagine",
+    "statut": "Imaginé",
+    "annee": 2037,
+    "titre": "La fusion alimente le réseau",
+    "resume": "En 2037, une première centrale à fusion injecte de l'électricité sur le réseau de façon durable. Elle reproduit, à sa manière, la réaction qui fait briller le Soleil : des noyaux légers s'assemblent et libèrent de l'énergie. Pour y parvenir, il a fallu maintenir un plasma à plus de cent millions de degrés et mettre au point des matériaux résistants. Des équipes de nombreux pays ont partagé leurs résultats pendant des décennies. La centrale produit moins de déchets à vie longue que les réacteurs à fission actuels. Elle reste coûteuse : le solaire, l'éolien et la sobriété demeurent indispensables.",
+    "resumeCourt": "En 2037, une première centrale à fusion fournit durablement de l'électricité au réseau, fruit de décennies de coopération.",
+    "importance": "Une nouvelle source d'énergie complète les renouvelables.",
+    "action2026": "Découvrez les métiers de la physique et de l'énergie.",
+    "image": {
+      "src": "",
+      "alt": "Plasma lumineux dans un réacteur imaginaire",
+      "credit": "",
+      "licence": ""
+    }
+  },
+  {
+    "id": "base-lunaire",
+    "salle": "imagine",
+    "statut": "Imaginé",
+    "annee": 2040,
+    "titre": "Une base scientifique permanente sur la Lune",
+    "resume": "En 2040, une station scientifique près du pôle sud de la Lune est occupée toute l'année par des équipages internationaux qui se relaient. Les habitats sont protégés des radiations par une couche de sol lunaire. L'électricité vient de panneaux placés sur des crêtes très éclairées, et une partie de l'eau est extraite de la glace voisine. Les scientifiques étudient l'histoire du système solaire, testent des cultures en serre et préparent des voyages vers Mars. Des règles communes protègent les sites d'intérêt scientifique et encadrent l'usage des ressources. La Terre reste indispensable pour ravitailler et soigner les équipages.",
+    "resumeCourt": "En 2040, des équipes internationales se relaient près du pôle sud lunaire pour étudier la Lune et préparer des voyages plus lointains.",
+    "importance": "La Lune devient un laboratoire partagé.",
+    "action2026": "Rejoignez un club d'astronomie ou de robotique.",
+    "image": {
+      "src": "",
+      "alt": "Base lunaire imaginaire au bord d'un cratère",
+      "credit": "",
+      "licence": ""
+    }
+  },
+  {
+    "id": "education",
+    "salle": "imagine",
+    "statut": "Imaginé",
+    "annee": 2043,
+    "titre": "L'éducation personnalisée pour tous",
+    "resume": "En 2043, chaque élève dispose d'un parcours adapté à son rythme, à sa langue et à ses besoins, y compris en situation de handicap. Des outils numériques proposent des exercices, traduisent les cours et signalent les difficultés. L'enseignant reste au centre : il accompagne, motive et organise le travail en groupe. Les contenus fonctionnent aussi hors connexion, sur du matériel simple et réparable. Les familles et les élèves contrôlent leurs données, qui ne peuvent pas être revendues. Les adultes peuvent reprendre une formation à tout âge. Apprendre ensemble reste essentiel, car la personnalisation ne doit pas isoler chacun devant un écran.",
+    "resumeCourt": "En 2043, chaque personne apprend à son rythme, dans sa langue, avec des enseignants épaulés par des outils adaptés.",
+    "importance": "L'accès au savoir ne dépend plus autant du lieu de naissance.",
+    "action2026": "Partagez une compétence ou accompagnez un élève.",
+    "image": {
+      "src": "",
+      "alt": "Classe imaginaire où des élèves apprennent de façons différentes",
+      "credit": "",
+      "licence": ""
+    }
+  },
+  {
+    "id": "biodiversite",
+    "salle": "imagine",
+    "statut": "Imaginé",
+    "annee": 2046,
+    "titre": "La biodiversité commence à se rétablir",
+    "resume": "En 2046, les suivis scientifiques montrent que de nombreuses populations d'oiseaux, d'insectes et de poissons repartent à la hausse. Ce résultat vient d'années d'efforts : zones humides restaurées, forêts reliées par des corridors, pesticides fortement réduits, pêche mieux encadrée et sols préservés. Les agriculteurs sont rémunérés pour les services rendus à la nature, et les peuples autochtones participent à la gestion de leurs territoires. Les villes laissent davantage de place aux arbres et à l'obscurité nocturne. Les espèces disparues ne reviendront pas et certains milieux restent menacés. La tendance s'inverse, à condition de poursuivre l'effort.",
+    "resumeCourt": "En 2046, après des années de restauration et de protection, plusieurs populations d'espèces repartent à la hausse dans le monde.",
+    "importance": "La preuve qu'un déclin peut être freiné par une action durable.",
+    "action2026": "Laissez une place au vivant : plantez local et protégez les milieux.",
+    "image": {
+      "src": "",
+      "alt": "Paysage restauré avec forêt, eau et animaux",
+      "credit": "",
+      "licence": ""
+    }
+  }
+]

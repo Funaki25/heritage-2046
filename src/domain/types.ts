@@ -19,6 +19,8 @@ export type Oeuvre = {
   image: { src: string; alt: string; credit: string; licence: string };
   /** Obligatoire pour les faits réels. */
   source?: string;
+  /** Description d'un objet 3D à exposer à côté du cadre (vitrine), ou null. */
+  objet3d?: string | null;
 };
 
 export type Visite = {
