@@ -3,6 +3,7 @@
 import { AdaptiveDpr, PointerLockControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { useRef, type ComponentRef } from "react";
+import { Accrochage } from "./Accrochage";
 import { Carte } from "./Carte";
 import { Deplacement } from "./Deplacement";
 import { DEPART } from "./layout";
@@ -33,6 +34,7 @@ export default function Musee({ declencheur, onEntrer, onSortir }: MuseeProps) {
       <AdaptiveDpr />
       <Lumieres />
       <Carte />
+      <Accrochage />
       <PointerLockControls
         ref={controles}
         selector={declencheur}
