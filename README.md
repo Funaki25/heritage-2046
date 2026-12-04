@@ -4,6 +4,10 @@ Le musée des réussites de l'Humanité, de 2006 à 2046. Nuit de l'Info 2026.
 
 Un musée 3D en 3 salles (Réalisé 2006-2025, En cours 2026, Imaginé 2027-2046), avec une liste 2D accessible, un copilote de visite et une sentinelle des vitrines.
 
+## Défis
+
+Ce que nous avons réalisé pour chaque défi, où le voir et comment le tester : [DEFIS.md](DEFIS.md).
+
 ## Démarrer
 
 ```bash
@@ -36,7 +40,8 @@ docker compose up --build   # http://localhost:3000
 | `src/domain` | Contrat partagé (`types.ts`) et logique pure testée (B) |
 | `src/scene`  | Scène 3D react-three-fiber (A)                          |
 | `src/ui`     | Composants d'interface : cartel, liste 2D, chat (C)     |
-| `src/app`    | Pages Next.js et fonction serveur du copilote (C)       |
+| `src/app`    | Pages Next.js et route `/api/copilote`                  |
+| `src/server` | Code serveur du copilote : appel IA, cache, limite      |
 | `content`    | Fiches des œuvres en JSON (C)                           |
 | `.github`    | CI, Dependabot, modèle de PR (B)                        |
 
