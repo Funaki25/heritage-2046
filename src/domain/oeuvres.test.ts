@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { oeuvreTest } from "./fixtures";
 import { chargerOeuvres, OEUVRES, trouverOeuvre } from "./oeuvres";
@@ -18,12 +20,21 @@ describe("content/oeuvres.json", () => {
 
   it("respecte les règles des fiches : textes, résumé court, période de la salle, sources", () => {
     // Les images (fichier, crédit, licence) arrivent plus tard : la scène affiche un aplat en attendant.
-    const enAttente = new Set(["image.src", "image.credit", "image.licence"]);
+    const enAttente = new Set(["image.credit", "image.licence"]);
     const erreurs = OEUVRES.flatMap(validerOeuvre).filter((e) => !enAttente.has(e.champ));
     expect(erreurs).toEqual([]);
   });
 
-  it.todo("a une image, un crédit et une licence pour chaque œuvre (avant le rendu)");
+  it("range l'image de chaque œuvre dans public/images/<salle>/<id>.webp, fichier présent", () => {
+    const manquantes = OEUVRES.filter(
+      (o) =>
+        o.image.src !== `/images/${o.salle}/${o.id}.webp` ||
+        !existsSync(join(process.cwd(), "public", o.image.src)),
+    ).map((o) => o.id);
+    expect(manquantes).toEqual([]);
+  });
+
+  it.todo("a un crédit et une licence pour chaque image (avant le rendu)");
 });
 
 describe("chargerOeuvres", () => {

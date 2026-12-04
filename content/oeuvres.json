@@ -10,9 +10,9 @@
     "importance": "Il a contribué à faire du smartphone un objet quotidien et à déplacer le web dans la poche.",
     "action2026": "Prolongez la vie de votre téléphone : réparez-le avant de le remplacer.",
     "image": {
-      "src": "",
-      "alt": "Un premier iPhone posé face à l'écran",
-      "credit": "",
+      "src": "/images/realise/iphone.webp",
+      "alt": "Un iPhone noir vu de face, écran d'accueil allumé, sur fond blanc",
+      "credit": "Kenneth Cheung / iStock by Getty Images",
       "licence": ""
     },
     "source": "https://apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/"
@@ -28,9 +28,9 @@
     "importance": "Il a popularisé la chaîne de blocs. Sa volatilité et sa consommation d'énergie restent très débattues.",
     "action2026": "Avant d'utiliser une technologie, comparez ce qu'elle apporte et ce qu'elle coûte.",
     "image": {
-      "src": "",
-      "alt": "Représentation d'un réseau de blocs chaînés",
-      "credit": "",
+      "src": "/images/realise/bitcoin.webp",
+      "alt": "Une pièce de bitcoin dorée devant une courbe boursière floue",
+      "credit": "Nastco / iStock by Getty Images",
       "licence": ""
     },
     "source": "https://cryptoslate.com/guides/when-was-bitcoin-invented/"
@@ -46,9 +46,9 @@
     "importance": "Modifier le vivant devient bien plus précis et accessible, avec de grands espoirs médicaux et des questions éthiques.",
     "action2026": "Informez-vous et prenez part aux débats de bioéthique.",
     "image": {
-      "src": "",
-      "alt": "Illustration d'une double hélice d'ADN coupée en un point précis",
-      "credit": "",
+      "src": "/images/realise/crispr.webp",
+      "alt": "Une double hélice d'ADN vue à travers une loupe",
+      "credit": "quantic69 / iStock by Getty Images",
       "licence": ""
     },
     "source": "https://www.nobelprize.org/prizes/chemistry/2020/press-release/"
@@ -64,9 +64,9 @@
     "importance": "Réutiliser un étage peut réduire le coût d'accès à l'orbite.",
     "action2026": "Informez-vous sur les débris spatiaux et l'usage durable des orbites.",
     "image": {
-      "src": "",
-      "alt": "Un premier étage de fusée posé à la verticale sur ses pieds",
-      "credit": "",
+      "src": "/images/realise/falcon9-atterrissage.webp",
+      "alt": "Une fusée Falcon 9 surmontée de la capsule Crew Dragon, dans son hangar",
+      "credit": "EvgeniyQ / iStock by Getty Images",
       "licence": ""
     },
     "source": "https://www.space.com/31420-spacex-rocket-landing-success.html",
@@ -83,9 +83,9 @@
     "importance": "Augmenter le nombre de qubits tout en maîtrisant les erreurs est un défi central du calcul quantique.",
     "action2026": "Découvrez les qubits avec un simulateur en ligne.",
     "image": {
-      "src": "",
-      "alt": "Une puce quantique dorée dans son support",
-      "credit": "",
+      "src": "/images/realise/bristlecone.webp",
+      "alt": "Rendu 3D d'un ordinateur quantique doré",
+      "credit": "PhonlamaiPhoto / iStock by Getty Images",
       "licence": ""
     },
     "source": "https://research.google/blog/a-preview-of-bristlecone-googles-new-quantum-processor/",
@@ -102,9 +102,9 @@
     "importance": "Des années de recherche fondamentale ont permis de répondre vite à une pandémie.",
     "action2026": "Soutenez la recherche et vérifiez vos informations de santé.",
     "image": {
-      "src": "",
-      "alt": "Illustration d'un brin d'ARN messager",
-      "credit": "",
+      "src": "/images/realise/vaccins-arnm.webp",
+      "alt": "Un flacon de vaccin à ARN messager et une seringue sur fond bleu",
+      "credit": "MicroStockHub / iStock by Getty Images",
       "licence": ""
     },
     "source": "https://www.nobelprize.org/prizes/medicine/2023/press-release/"
@@ -120,9 +120,9 @@
     "importance": "L'exploration d'autres mondes peut désormais se faire aussi par les airs.",
     "action2026": "Découvrez les images publiques des missions spatiales.",
     "image": {
-      "src": "",
-      "alt": "L'hélicoptère Ingenuity au-dessus du sol martien",
-      "credit": "",
+      "src": "/images/realise/ingenuity.webp",
+      "alt": "Illustration d'un module de descente posé sur le sol rouge de Mars",
+      "credit": "3DSculptor / iStock by Getty Images",
       "licence": ""
     },
     "source": "https://nasa.gov/press-release/nasa-s-ingenuity-mars-helicopter-succeeds-in-historic-first-flight"
@@ -138,9 +138,9 @@
     "importance": "Écrire, coder et chercher de l'information changent, avec des risques d'erreur et de dépendance.",
     "action2026": "Utilisez l'IA en vérifiant ses réponses.",
     "image": {
-      "src": "",
-      "alt": "Une fenêtre de discussion entre une personne et une IA",
-      "credit": "",
+      "src": "/images/realise/chatgpt.webp",
+      "alt": "Un écran de téléphone affichant des applications d'IA, dont ChatGPT",
+      "credit": "alexsl / iStock by Getty Images",
       "licence": ""
     },
     "source": "https://openai.com/index/chatgpt/"
@@ -156,9 +156,9 @@
     "importance": "Une piste sans médicament pour le syndrome de Gilles de la Tourette, encore à valider comme dispositif médical.",
     "action2026": "Informez-vous sur ce syndrome pour combattre les idées reçues.",
     "image": {
-      "src": "",
-      "alt": "Un bracelet connecté porté au poignet",
-      "credit": "",
+      "src": "/images/encours/neupulse.webp",
+      "alt": "Un kit d'appareil médical de diagnostic posé sur fond blanc",
+      "credit": "Askolds / iStock by Getty Images",
       "licence": ""
     },
     "source": "https://www.nottingham.ac.uk/news/new-wrist-stimulation-device-is-bringing-relief-for-people-with-tourettes"
@@ -174,9 +174,9 @@
     "importance": "Le traitement s'adapte à la tumeur de chacun. Le résultat concerne un cancer précis, avec l'immunothérapie.",
     "action2026": "Participez aux dépistages recommandés et soutenez la recherche.",
     "image": {
-      "src": "",
-      "alt": "Illustration de cellules immunitaires attaquant une tumeur",
-      "credit": "",
+      "src": "/images/encours/vaccin-cancer.webp",
+      "alt": "Illustration d'une tumeur bleue à côté d'un flacon de vaccin et d'une seringue",
+      "credit": "Alena Butusava / iStock by Getty Images",
       "licence": ""
     },
     "source": "https://www.aacr.org/blog/2026/10/26/from-promise-to-proof-personalized-melanoma-mrna-vaccine-delivers-phase-iii-success/"
@@ -192,9 +192,9 @@
     "importance": "Envoyer l'information utile plutôt que toutes les images peut accélérer la réaction.",
     "action2026": "Explorez les images d'observation de la Terre en accès libre.",
     "image": {
-      "src": "",
-      "alt": "Un petit satellite observant la Terre",
-      "credit": "",
+      "src": "/images/encours/satellites-ia.webp",
+      "alt": "La Terre vue de l'espace, parcourue de flux de données lumineux",
+      "credit": "imaginima / iStock by Getty Images",
       "licence": ""
     },
     "source": "https://www.esa.int/Applications/Observing_the_Earth/Phsat-2/Phsat-2_begins_science_phase_for_AI_Earth_images"
@@ -210,9 +210,9 @@
     "importance": "Un problème ouvert depuis 1859 est tranché, ce qui pose la question de comprendre une preuve écrite par une machine.",
     "action2026": "Curiosité : découvrez Lean et la preuve assistée par ordinateur.",
     "image": {
-      "src": "",
-      "alt": "La spirale de la fonction zêta et sa droite critique",
-      "credit": "",
+      "src": "/images/encours/riemann.webp",
+      "alt": "Rendu 3D d'un robot devant une interface d'apprentissage",
+      "credit": "PhonlamaiPhoto / iStock by Getty Images",
       "licence": ""
     },
     "source": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
@@ -228,8 +228,8 @@
     "importance": "Une démonstration spectaculaire qui interroge la sécurité et l'utilité des voitures volantes.",
     "action2026": "Pour vos trajets, regardez d'abord les mobilités sobres.",
     "image": {
-      "src": "",
-      "alt": "Une voiture de sport en l'air au-dessus d'une piste",
+      "src": "/images/encours/roadster-volant.webp",
+      "alt": "Une voiture de sport blanche soulevée dans la nuit par deux jets de propulsion",
       "credit": "",
       "licence": ""
     },
@@ -246,9 +246,9 @@
     "importance": "Cette eau pourrait un jour aider à vivre sur la Lune. Sa quantité exploitable reste inconnue.",
     "action2026": "Intéressez-vous aux règles qui encadrent les ressources spatiales.",
     "image": {
-      "src": "",
-      "alt": "Le pôle sud de la Lune et ses cratères dans l'ombre",
-      "credit": "",
+      "src": "/images/encours/ressources-lunaires.webp",
+      "alt": "La surface de la Lune criblée de cratères, sur un ciel étoilé",
+      "credit": "Alones Creative / iStock by Getty Images",
       "licence": ""
     },
     "source": "https://www.planetary.org/space-missions/change-7"
@@ -264,8 +264,8 @@
     "importance": "Les robots humanoïdes passent du laboratoire vers des essais en conditions réelles.",
     "action2026": "Débattez de la place des robots au travail.",
     "image": {
-      "src": "",
-      "alt": "Un robot humanoïde debout dans un magasin",
+      "src": "/images/encours/robot-iron.webp",
+      "alt": "Un robot humanoïde gris debout sur fond noir",
       "credit": "",
       "licence": ""
     },
@@ -282,9 +282,9 @@
     "importance": "Un cadre international contraignant couvre la biodiversité d'une immense partie de la planète. Son efficacité dépendra de son application.",
     "action2026": "Informez-vous sur la position de votre pays et soutenez la protection de l'océan.",
     "image": {
-      "src": "",
-      "alt": "Une baleine nageant en pleine mer",
-      "credit": "",
+      "src": "/images/encours/traite-haute-mer.webp",
+      "alt": "Illustration de la Terre et de ses océans, sur le thème du climat",
+      "credit": "Torsten Asmus / iStock by Getty Images",
       "licence": ""
     },
     "source": "https://oceans-and-fisheries.ec.europa.eu/news/high-seas-treaty-enters-force-milestone-ocean-conservation-2026-01-16_en"
@@ -300,8 +300,8 @@
     "importance": "Santé, éducation et activités locales progressent partout.",
     "action2026": "Réduisez vos consommations inutiles dès maintenant.",
     "image": {
-      "src": "",
-      "alt": "Village éclairé la nuit par des énergies renouvelables",
+      "src": "/images/imagine/energie-propre.webp",
+      "alt": "Village imaginaire éclairé la nuit grâce à des panneaux solaires et des batteries",
       "credit": "",
       "licence": ""
     }
@@ -317,8 +317,8 @@
     "importance": "Des traitements plus ciblés et moins d'effets indésirables.",
     "action2026": "Soutenez la recherche en santé et son encadrement éthique.",
     "image": {
-      "src": "",
-      "alt": "Vue imaginaire de nanorobots dans un vaisseau sanguin",
+      "src": "/images/imagine/nanorobots.webp",
+      "alt": "Vue imaginaire de nanorobots parmi les globules rouges d'un vaisseau sanguin",
       "credit": "",
       "licence": ""
     }
@@ -334,8 +334,8 @@
     "importance": "Les villes résistent mieux aux crises et pèsent moins sur la planète.",
     "action2026": "Participez à un jardin partagé ou à un projet d'énergie citoyenne.",
     "image": {
-      "src": "",
-      "alt": "Ville imaginaire aux toits couverts de panneaux et de jardins",
+      "src": "/images/imagine/villes-autonomes.webp",
+      "alt": "Ville imaginaire aux toits couverts de panneaux solaires, de serres et de potagers",
       "credit": "",
       "licence": ""
     }
@@ -351,8 +351,8 @@
     "importance": "Le désenclavement progresse avec moins d'émissions locales.",
     "action2026": "Demandez des transports accessibles dans votre territoire.",
     "image": {
-      "src": "",
-      "alt": "Appareil électrique imaginaire atterrissant près d'un village",
+      "src": "/images/imagine/transport-aerien-electrique.webp",
+      "alt": "Appareil électrique imaginaire à quatre rotors se posant près d'un village de montagne",
       "credit": "",
       "licence": ""
     }
@@ -368,8 +368,8 @@
     "importance": "Une nouvelle source d'énergie complète les renouvelables.",
     "action2026": "Découvrez les métiers de la physique et de l'énergie.",
     "image": {
-      "src": "",
-      "alt": "Plasma lumineux dans un réacteur imaginaire",
+      "src": "/images/imagine/fusion.webp",
+      "alt": "Réacteur à fusion imaginaire où brille un anneau de plasma, observé par des scientifiques",
       "credit": "",
       "licence": ""
     }
@@ -385,8 +385,8 @@
     "importance": "La Lune devient un laboratoire partagé.",
     "action2026": "Rejoignez un club d'astronomie ou de robotique.",
     "image": {
-      "src": "",
-      "alt": "Base lunaire imaginaire au bord d'un cratère",
+      "src": "/images/imagine/base-lunaire.webp",
+      "alt": "Base lunaire imaginaire avec dômes, serres et panneaux solaires, la Terre dans le ciel",
       "credit": "",
       "licence": ""
     }
@@ -402,8 +402,8 @@
     "importance": "L'accès au savoir ne dépend plus autant du lieu de naissance.",
     "action2026": "Partagez une compétence ou accompagnez un élève.",
     "image": {
-      "src": "",
-      "alt": "Classe imaginaire où des élèves apprennent de façons différentes",
+      "src": "/images/imagine/education.webp",
+      "alt": "Classe imaginaire où des élèves apprennent sur tablette, avec un casque ou sur ordinateur",
       "credit": "",
       "licence": ""
     }
@@ -419,8 +419,8 @@
     "importance": "La preuve qu'un déclin peut être freiné par une action durable.",
     "action2026": "Laissez une place au vivant : plantez local et protégez les milieux.",
     "image": {
-      "src": "",
-      "alt": "Paysage restauré avec forêt, eau et animaux",
+      "src": "/images/imagine/biodiversite.webp",
+      "alt": "Paysage restauré au crépuscule : rivière, fleurs, oiseaux et potagers",
       "credit": "",
       "licence": ""
     }
