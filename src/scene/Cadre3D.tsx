@@ -67,7 +67,12 @@ export function Cadre3D({ cadre, oeuvre, ressources }: Props) {
   const { largeur: L, hauteur: H } = CADRE;
 
   return (
-    <group name={`cadre-${oeuvre.id}`} position={cadre.position} rotation={[0, cadre.rotationY, 0]}>
+    <group
+      name={`cadre-${oeuvre.id}`}
+      userData={{ oeuvreId: oeuvre.id }}
+      position={cadre.position}
+      rotation={[0, cadre.rotationY, 0]}
+    >
       <mesh name="toile" geometry={ressources.plan} position={[0, 0, z]} scale={[L, H, 1]}>
         <meshStandardMaterial map={toile} roughness={0.9} />
       </mesh>

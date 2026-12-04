@@ -7,6 +7,7 @@ import { Deplacement } from "./Deplacement";
 import { Interieur } from "./Interieur";
 import { DEPART } from "./layout";
 import { Lumieres } from "./Lumieres";
+import { Selection } from "./Selection";
 
 export type MuseeProps = Readonly<{
   /** Sélecteur CSS de l'élément dont le clic capture la souris (bouton « Entrer dans le musée »). */
@@ -40,6 +41,7 @@ export default function Musee({ declencheur, onEntrer, onSortir }: MuseeProps) {
         onUnlock={onSortir}
       />
       <Deplacement controles={controles} />
+      <Selection controles={controles} />
     </Canvas>
   );
 }
