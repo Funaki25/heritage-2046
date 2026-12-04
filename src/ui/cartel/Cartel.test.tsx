@@ -35,6 +35,8 @@ describe("Cartel", () => {
     // Élément <dialog> natif, ouvert sans être modal (Sonar S6819).
     expect(fiche.tagName).toBe("DIALOG");
     expect(fiche).toHaveAttribute("open");
+    // Téléphone : la fiche occupe le haut de l'écran et laisse le bas au copilote.
+    expect(fiche).toHaveClass("max-h-[55dvh]", "sm:max-h-[calc(100dvh-1.5rem)]");
     expect(titre).toHaveFocus();
     expect(
       screen.getByText(`Salle Réalisé · ${reelle.annee} · ${reelle.statut}`),
