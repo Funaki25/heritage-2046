@@ -70,7 +70,7 @@ describe("Cadre3D", () => {
   it("affiche l'aplat sans rien charger quand l'image n'est pas renseignée", async () => {
     const { carteToile } = await monter(oeuvreTest({ image: { ...oeuvreTest().image, src: "" } }));
     expect(chargements).toHaveLength(0);
-    expect((carteToile()?.image as HTMLCanvasElement).width).toBe(1024);
+    expect((carteToile()?.image as HTMLCanvasElement).width).toBe(512);
   });
 
   it("remplace l'aplat par l'image recadrée une fois chargée", async () => {
@@ -88,7 +88,7 @@ describe("Cadre3D", () => {
       oeuvreTest({ image: { ...oeuvreTest().image, src: "/images/absente.webp" } }),
     );
     await ReactThreeTestRenderer.act(async () => chargements[0].echouer());
-    expect((carteToile()?.image as HTMLCanvasElement).width).toBe(1024);
+    expect((carteToile()?.image as HTMLCanvasElement).width).toBe(512);
   });
 
   it("libère une image arrivée après le démontage", async () => {

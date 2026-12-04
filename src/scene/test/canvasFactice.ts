@@ -1,21 +1,33 @@
 import { vi } from "vitest";
 
+/** Largeur moyenne d'un caractère, en fraction de la taille de police (police système courante). */
+export const CHASSE_FACTICE = 0.55;
+
 /**
- * jsdom ne dessine pas : un contexte 2D factice qui enregistre les appels.
+ * jsdom ne dessine pas : un contexte 2D factice qui enregistre les appels et mesure le texte
+ * (nombre de caractères × taille de police × CHASSE_FACTICE).
  * `null` simule un navigateur sans canvas 2D.
  */
 export function installerCanvasFactice(contexte: "factice" | null = "factice") {
-  const appels: { methode: string; args: unknown[] }[] = [];
+  const appels: { methode: string; args: unknown[]; police: string }[] = [];
+  let police = "10px sans-serif";
   const ctx = new Proxy(
     {},
     {
       get:
         (_, methode) =>
         (...args: unknown[]) => {
-          appels.push({ methode: String(methode), args });
+          appels.push({ methode: String(methode), args, police });
+          if (methode === "measureText") {
+            const taille = Number.parseFloat(/(\d+(?:\.\d+)?)px/.exec(police)?.[1] ?? "10");
+            return { width: String(args[0]).length * taille * CHASSE_FACTICE };
+          }
           return { addColorStop: () => undefined };
         },
-      set: () => true,
+      set: (_, propriete, valeur) => {
+        if (propriete === "font") police = String(valeur);
+        return true;
+      },
     },
   );
   const espion = vi
