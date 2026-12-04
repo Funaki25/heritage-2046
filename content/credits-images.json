@@ -1,0 +1,231 @@
+[
+  {
+    "id": "iphone",
+    "credit": "Carl Berkeley from Riverside California, via Wikimedia Commons",
+    "licence": "CC BY-SA 2.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:IPhone_First_Generation_8GB_(3680480234).jpg",
+    "modifications": "Redimensionnée et convertie en WebP",
+    "src": "/images/realise/iphone.webp"
+  },
+  {
+    "id": "bitcoin",
+    "credit": "Tiberiandusk, via Wikimedia Commons",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Physical_Bitcoin_2011_Casascius_1_Bitcoin_Coin_Token.png",
+    "modifications": "Redimensionnée et convertie en WebP",
+    "src": "/images/realise/bitcoin.webp"
+  },
+  {
+    "id": "crispr",
+    "credit": "Ernesto del Aguila III, NHGRI, via Wikimedia Commons",
+    "licence": "Public domain",
+    "lienLicence": "",
+    "page": "https://commons.wikimedia.org/wiki/File:NHGRI-97218.jpg",
+    "modifications": "Redimensionnée et convertie en WebP",
+    "src": "/images/realise/crispr.webp"
+  },
+  {
+    "id": "falcon9-atterrissage",
+    "credit": "SpaceX Photos, via Wikimedia Commons",
+    "licence": "CC0",
+    "lienLicence": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Falcon_9_first_stage_at_LZ-1(two).jpg",
+    "modifications": "Redimensionnée et convertie en WebP",
+    "src": "/images/realise/falcon9-atterrissage.webp"
+  },
+  {
+    "id": "bristlecone",
+    "credit": "Illustration générée par IA (Canva (génération pilotée par Claude))",
+    "licence": "Image générée par IA, soumise aux conditions de l'outil",
+    "lienLicence": "",
+    "page": "",
+    "modifications": "Redimensionnée et convertie en WebP",
+    "src": "/images/realise/bristlecone.webp",
+    "outil": "Canva (génération pilotée par Claude)"
+  },
+  {
+    "id": "vaccins-arnm",
+    "credit": "Spencerbdavis, via Wikimedia Commons",
+    "licence": "CC BY 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Solo-mrna-vaccine-5.jpg",
+    "modifications": "Redimensionnée et convertie en WebP",
+    "src": "/images/realise/vaccins-arnm.webp"
+  },
+  {
+    "id": "ingenuity",
+    "credit": "NASA/JPL-Caltech/MSSS, via Wikimedia Commons",
+    "licence": "Public domain",
+    "lienLicence": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Ingenuity_helicopter,_cropped_from_Perseverance_selfie_(PIA24542).jpg",
+    "modifications": "Redimensionnée et convertie en WebP",
+    "src": "/images/realise/ingenuity.webp"
+  },
+  {
+    "id": "chatgpt",
+    "credit": "Illustration générée par IA (Canva (génération pilotée par Claude))",
+    "licence": "Image générée par IA, soumise aux conditions de l'outil",
+    "lienLicence": "",
+    "page": "",
+    "modifications": "Redimensionnée et convertie en WebP",
+    "src": "/images/realise/chatgpt.webp",
+    "outil": "Canva (génération pilotée par Claude)"
+  },
+  {
+    "id": "neupulse",
+    "credit": "Illustration générée par IA (Canva (génération pilotée par Claude))",
+    "licence": "Image générée par IA, soumise aux conditions de l'outil",
+    "lienLicence": "",
+    "page": "",
+    "modifications": "Redimensionnée et convertie en WebP",
+    "src": "/images/encours/neupulse.webp",
+    "outil": "Canva (génération pilotée par Claude)"
+  },
+  {
+    "id": "vaccin-cancer",
+    "credit": "NIH Image Gallery, via Wikimedia Commons",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Killer_T_cells_surround_a_cancer_cell.jpg",
+    "modifications": "Redimensionnée et convertie en WebP",
+    "src": "/images/encours/vaccin-cancer.webp"
+  },
+  {
+    "id": "satellites-ia",
+    "credit": "Expedition 38 crew member Steve Jurvetson from Menlo Park, USA, via Wikimedia Commons",
+    "licence": "Public domain",
+    "lienLicence": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Planet_Labs_satellite_launch_from_ISS.jpg",
+    "modifications": "Redimensionnée et convertie en WebP",
+    "src": "/images/encours/satellites-ia.webp"
+  },
+  {
+    "id": "riemann",
+    "credit": "Nschloe, via Wikimedia Commons",
+    "licence": "CC BY-SA 4.0",
+    "lienLicence": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Domain_coloring_of_the_Riemann_zeta_function.png",
+    "modifications": "Redimensionnée et convertie en WebP",
+    "src": "/images/encours/riemann.webp"
+  },
+  {
+    "id": "roadster-volant",
+    "credit": "Illustration générée par IA (Canva (génération pilotée par Claude))",
+    "licence": "Image générée par IA, soumise aux conditions de l'outil",
+    "lienLicence": "",
+    "page": "",
+    "modifications": "Redimensionnée et convertie en WebP",
+    "src": "/images/encours/roadster-volant.webp",
+    "outil": "Canva (génération pilotée par Claude)"
+  },
+  {
+    "id": "ressources-lunaires",
+    "credit": "NASA/GSFC/Arizona State University, via Wikimedia Commons",
+    "licence": "Public domain",
+    "lienLicence": "",
+    "page": "https://commons.wikimedia.org/wiki/File:LRO_WAC_South_Pole_Mosaic.jpg",
+    "modifications": "Redimensionnée et convertie en WebP",
+    "src": "/images/encours/ressources-lunaires.webp"
+  },
+  {
+    "id": "robot-iron",
+    "credit": "Illustration générée par IA (Canva (génération pilotée par Claude))",
+    "licence": "Image générée par IA, soumise aux conditions de l'outil",
+    "lienLicence": "",
+    "page": "",
+    "modifications": "Redimensionnée et convertie en WebP",
+    "src": "/images/encours/robot-iron.webp",
+    "outil": "Canva (génération pilotée par Claude)"
+  },
+  {
+    "id": "traite-haute-mer",
+    "credit": "National Marine Sanctuaries, via Wikimedia Commons",
+    "licence": "Public domain",
+    "lienLicence": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Humpback_Whale_Underwater_(37209287981).jpg",
+    "modifications": "Redimensionnée et convertie en WebP",
+    "src": "/images/encours/traite-haute-mer.webp"
+  },
+  {
+    "id": "energie-propre",
+    "credit": "Illustration générée par IA (Gemini)",
+    "licence": "Image générée par IA, soumise aux conditions de l'outil",
+    "lienLicence": "",
+    "page": "",
+    "modifications": "Redimensionnée et convertie en WebP",
+    "src": "/images/imagine/energie-propre.webp",
+    "outil": "Gemini"
+  },
+  {
+    "id": "nanorobots",
+    "credit": "Illustration générée par IA (Gemini)",
+    "licence": "Image générée par IA, soumise aux conditions de l'outil",
+    "lienLicence": "",
+    "page": "",
+    "modifications": "Redimensionnée et convertie en WebP",
+    "src": "/images/imagine/nanorobots.webp",
+    "outil": "Gemini"
+  },
+  {
+    "id": "villes-autonomes",
+    "credit": "Illustration générée par IA (Gemini)",
+    "licence": "Image générée par IA, soumise aux conditions de l'outil",
+    "lienLicence": "",
+    "page": "",
+    "modifications": "Redimensionnée et convertie en WebP",
+    "src": "/images/imagine/villes-autonomes.webp",
+    "outil": "Gemini"
+  },
+  {
+    "id": "transport-aerien-electrique",
+    "credit": "Illustration générée par IA (Canva (génération pilotée par Claude))",
+    "licence": "Image générée par IA, soumise aux conditions de l'outil",
+    "lienLicence": "",
+    "page": "",
+    "modifications": "Redimensionnée et convertie en WebP",
+    "src": "/images/imagine/transport-aerien-electrique.webp",
+    "outil": "Canva (génération pilotée par Claude)"
+  },
+  {
+    "id": "fusion",
+    "credit": "Illustration générée par IA (ChatGPT)",
+    "licence": "Image générée par IA, soumise aux conditions de l'outil",
+    "lienLicence": "",
+    "page": "",
+    "modifications": "Redimensionnée et convertie en WebP",
+    "src": "/images/imagine/fusion.webp",
+    "outil": "ChatGPT"
+  },
+  {
+    "id": "base-lunaire",
+    "credit": "Illustration générée par IA (ChatGPT)",
+    "licence": "Image générée par IA, soumise aux conditions de l'outil",
+    "lienLicence": "",
+    "page": "",
+    "modifications": "Redimensionnée et convertie en WebP",
+    "src": "/images/imagine/base-lunaire.webp",
+    "outil": "ChatGPT"
+  },
+  {
+    "id": "education",
+    "credit": "Illustration générée par IA (ChatGPT)",
+    "licence": "Image générée par IA, soumise aux conditions de l'outil",
+    "lienLicence": "",
+    "page": "",
+    "modifications": "Redimensionnée et convertie en WebP",
+    "src": "/images/imagine/education.webp",
+    "outil": "ChatGPT"
+  },
+  {
+    "id": "biodiversite",
+    "credit": "Illustration générée par IA (Canva (génération pilotée par Claude))",
+    "licence": "Image générée par IA, soumise aux conditions de l'outil",
+    "lienLicence": "",
+    "page": "",
+    "modifications": "Redimensionnée et convertie en WebP",
+    "src": "/images/imagine/biodiversite.webp",
+    "outil": "Canva (génération pilotée par Claude)"
+  }
+]
