@@ -51,4 +51,13 @@ describe("page d'accueil", () => {
       within(copilote).getByRole("button", { name: "Qui a gagné le Mondial 2038 ?" }),
     ).toBeInTheDocument();
   });
+
+  it("donne sur téléphone un grand bouton d'entrée facile à toucher", () => {
+    render(<Home />);
+    expect(screen.getByRole("link", { name: "Entrer dans le musée" })).toHaveClass(
+      "w-full",
+      "py-3",
+      "sm:w-auto",
+    );
+  });
 });

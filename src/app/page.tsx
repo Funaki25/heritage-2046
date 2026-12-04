@@ -28,17 +28,17 @@ const PORTES: Record<Salle, { bordure: string; texte: string; description: strin
 
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-12 px-6 py-16">
+    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-10 px-4 py-10 sm:gap-12 sm:px-6 sm:py-16">
       <header className="flex flex-col gap-5">
         <p className={CLASSE_SIGNALETIQUE}>Musée des réussites de l&apos;Humanité · 2006 – 2046</p>
-        <h1 className="text-5xl font-semibold tracking-tight sm:text-6xl">Héritage 2046</h1>
+        <h1 className="text-4xl font-semibold tracking-tight sm:text-6xl">Héritage 2046</h1>
         <p className="max-w-2xl text-lg text-texte-doux">
           Nous revenons de 2046 et nos souvenirs s&apos;effacent. Traversez trois salles, du passé
           au futur, et retrouvez ce que l&apos;Humanité a réussi avant qu&apos;il ne disparaisse.
         </p>
         <Link
           href="/visite"
-          className="self-start rounded-md bg-texte px-6 py-3 font-semibold text-fond hover:bg-white"
+          className="w-full rounded-md bg-texte px-6 py-3 text-center font-semibold text-fond hover:bg-white sm:w-auto sm:self-start"
         >
           Entrer dans le musée
         </Link>
