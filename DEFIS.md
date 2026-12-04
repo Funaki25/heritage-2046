@@ -34,13 +34,14 @@ Détails : [README](README.md#chaîne-qualité) et [CONTRIBUTING.md](CONTRIBUTIN
 
 **Besoin :** pendant la visite, comprendre l'œuvre qu'on regarde et savoir si c'est un fait réel, un projet en cours ou une fiction.
 
-- **Où :** accueil, panneau « Copilote de visite » (choisir une œuvre dans la liste), et pendant la visite 3D, bouton « Ouvrir le copilote » en haut à droite (il connaît alors la salle, l'œuvre regardée et l'alerte de la vitrine).
+- **Où :** accueil, panneau « Copilote de visite » (choisir une œuvre dans la liste, rangée par salle), et pendant la visite 3D : cliquer sur un tableau (ou E, ou le toucher sur mobile) ouvre sa fiche, puis « Demander au copilote ». Le copilote connaît alors la salle, l'œuvre ouverte et l'alerte de la vitrine. Il est aussi accessible à tout moment par le bouton rond du bibliothécaire-robot, en bas à droite.
 - **Page « Comment marche notre copilote ? » :** [`/copilote`](src/app/copilote/page.tsx). Elle présente le modèle, les données envoyées, le nombre d'appels IA par usage et les limites.
 - **Modèle :** `openai/gpt-oss-20b` (poids ouverts) chez Groq, appelé uniquement par le serveur (`POST /api/copilote`). La clé reste dans `COPILOTE_API_KEY`, jamais dans le navigateur.
 - **Données envoyées :** la question (500 caractères au plus), la seule fiche regardée et l'état de la vitrine.
 - **Sobriété :** au plus 1 appel IA par question, cache d'une heure par question et œuvre, 10 appels par minute et par visiteur, réponses courtes (300 jetons, raisonnement « faible »).
 - **Mode dégradé :** sans clé, en cas de quota dépassé (429), de panne ou de délai de plus de 8 s, la réponse est tirée de la fiche. Si le serveur est injoignable, le navigateur calcule lui-même cette réponse. Chaque réponse indique si elle vient de l'IA ou de la fiche.
-- **Accessibilité :** utilisable entièrement au clavier, réponses annoncées aux lecteurs d'écran (`aria-live`), champ étiqueté avec compteur de caractères.
+- **Accessibilité :** utilisable entièrement au clavier, champ étiqueté avec compteur de caractères. Les réponses s'écrivent mot après mot à l'écran, mais sont annoncées en entier, une seule fois, aux lecteurs d'écran (`aria-live` et `aria-busy`) ; elles s'affichent d'un coup si le système demande moins d'animations.
+- **En ligne :** sans clé configurée, le site public répond en mode sans IA (réponse tirée de la fiche, signalée comme telle).
 
 ### Trois questions pour le jury
 
