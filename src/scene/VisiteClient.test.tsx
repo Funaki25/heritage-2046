@@ -1,5 +1,5 @@
 import { act, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { OEUVRES } from "@/domain/oeuvres";
 import { ETAT_INITIAL } from "@/domain/store";
 import { VisiteProvider } from "@/domain/VisiteProvider";
@@ -15,6 +15,8 @@ vi.mock("next/dynamic", () => ({
       return <div data-testid="musee-3d" />;
     },
 }));
+
+afterEach(() => vi.unstubAllGlobals());
 
 describe("VisiteClient", () => {
   it("affiche le mode d'emploi et le bouton qui capture la souris", () => {
@@ -105,5 +107,25 @@ describe("VisiteClient", () => {
     ).toBeInTheDocument();
     act(() => screen.getByRole("button", { name: "Reprendre la visite" }).click());
     expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("sur écran tactile, entre sans capture de souris et propose joystick et mode d'emploi", () => {
+    vi.stubGlobal("matchMedia", (requete: string) => ({
+      matches: requete === "(pointer: coarse)",
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }));
+    render(
+      <VisiteProvider>
+        <VisiteClient />
+      </VisiteProvider>,
+    );
+    expect(rappels.props?.tactile).toBe(true);
+    expect(screen.getByText(/Le joystick en bas à gauche fait marcher/)).toBeInTheDocument();
+    act(() => screen.getByRole("button", { name: "Entrer dans le musée" }).click());
+    expect(screen.getByTestId("joystick")).toBeInTheDocument();
+    expect(screen.queryByTestId("viseur")).toBeNull();
+    act(() => screen.getByRole("button", { name: "Mode d'emploi" }).click());
+    expect(screen.getByRole("heading", { name: "Comment visiter" })).toBeInTheDocument();
   });
 });

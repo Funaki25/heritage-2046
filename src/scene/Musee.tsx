@@ -7,6 +7,8 @@ import { Deplacement } from "./Deplacement";
 import { Interieur } from "./Interieur";
 import { DEPART } from "./layout";
 import { Lumieres } from "./Lumieres";
+import type { Manette } from "./manette";
+import { RegardTactile } from "./RegardTactile";
 import { Selection } from "./Selection";
 
 export type MuseeProps = Readonly<{
@@ -14,13 +16,22 @@ export type MuseeProps = Readonly<{
   declencheur: string;
   onEntrer?: () => void;
   onSortir?: () => void;
+  /** Écran tactile : pas de capture de souris, joystick (manette) et regard au doigt. */
+  tactile?: boolean;
+  manette?: Manette;
 }>;
 
 /**
  * Le musée 3D. Rendu à la demande (frameloop="demand") : aucune image n'est calculée
  * quand le visiteur ne bouge pas. Chargé sans rendu serveur (voir VisiteClient).
  */
-export default function Musee({ declencheur, onEntrer, onSortir }: MuseeProps) {
+export default function Musee({
+  declencheur,
+  onEntrer,
+  onSortir,
+  tactile = false,
+  manette,
+}: MuseeProps) {
   const controles = useRef<ComponentRef<typeof PointerLockControls>>(null);
   return (
     <Canvas
@@ -29,19 +40,26 @@ export default function Musee({ declencheur, onEntrer, onSortir }: MuseeProps) {
       camera={{ fov: 60, near: 0.1, far: 100, position: [DEPART.x, DEPART.y, DEPART.z] }}
       gl={{ antialias: true, powerPreference: "high-performance" }}
       aria-hidden="true"
+      style={{ touchAction: "none" }}
     >
       <color attach="background" args={["#08080c"]} />
       <AdaptiveDpr />
       <Lumieres />
       <Interieur />
-      <PointerLockControls
-        ref={controles}
-        selector={declencheur}
-        onLock={onEntrer}
-        onUnlock={onSortir}
-      />
-      <Deplacement controles={controles} />
-      <Selection controles={controles} />
+      {tactile ? (
+        <RegardTactile />
+      ) : (
+        <>
+          <PointerLockControls
+            ref={controles}
+            selector={declencheur}
+            onLock={onEntrer}
+            onUnlock={onSortir}
+          />
+          <Selection controles={controles} />
+        </>
+      )}
+      <Deplacement controles={controles} manette={manette} />
     </Canvas>
   );
 }
