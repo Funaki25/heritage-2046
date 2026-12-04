@@ -14,6 +14,10 @@ describe("salles", () => {
     expect(SALLES.map((s) => s.id)).toEqual(["realise", "encours", "imagine"]);
   });
 
+  it("garde le parcours des salles non modifiable", () => {
+    expect(Object.isFrozen(SALLES)).toBe(true);
+  });
+
   it("couvre 2006-2046 sans trou ni chevauchement", () => {
     for (let i = 1; i < SALLES.length; i++) {
       expect(SALLES[i].debut).toBe(SALLES[i - 1].fin + 1);
