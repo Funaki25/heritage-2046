@@ -30,6 +30,7 @@ export function VisiteClient() {
   const [copiloteOuvert, setCopiloteOuvert] = useState(false);
   const questionDemandee = useRef(false);
   const rendreFocus = useRef(false);
+  const panneauCopilote = useRef<HTMLElement>(null);
   const salle = useVisite((s) => s.salle);
   const oeuvreOuverte = useVisite((s) => s.oeuvreId) !== null;
 
@@ -41,6 +42,18 @@ export function VisiteClient() {
       questionDemandee.current = false;
       ecrireQuestion();
     }
+  }, [copiloteOuvert]);
+  // Échap dans le panneau du copilote le replie et rend le focus au bouton rond
+  // (écouteur sur le document : l'<aside> n'est pas un élément interactif).
+  useEffect(() => {
+    if (!copiloteOuvert) return;
+    const surTouche = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || !panneauCopilote.current?.contains(e.target as Node)) return;
+      rendreFocus.current = true;
+      setCopiloteOuvert(false);
+    };
+    document.addEventListener("keydown", surTouche);
+    return () => document.removeEventListener("keydown", surTouche);
   }, [copiloteOuvert]);
   const lieu = salle ? `Salle ${infoSalle(salle).nom}` : "Entrée ou couloir";
 
@@ -91,13 +104,7 @@ export function VisiteClient() {
       {copiloteOuvert ? (
         <aside
           aria-label="Copilote"
-          onKeyDown={(e) => {
-            // Échap replie le panneau et rend le focus au bouton du copilote.
-            if (e.key !== "Escape") return;
-            e.stopPropagation();
-            rendreFocus.current = true;
-            setCopiloteOuvert(false);
-          }}
+          ref={panneauCopilote}
           className="absolute inset-x-3 bottom-3 z-30 flex max-h-[45dvh] flex-col gap-3 overflow-y-auto overscroll-contain rounded-xl border border-bordure bg-panneau/95 p-4 text-texte sm:top-3 sm:right-3 sm:bottom-auto sm:left-auto sm:max-h-[calc(100dvh-1.5rem)] sm:w-[min(24rem,calc(100vw-1.5rem))]"
         >
           <header className="flex items-center gap-3">

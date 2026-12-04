@@ -79,7 +79,9 @@ describe("VisiteClient", () => {
       "max-h-[45dvh]",
       "sm:top-3",
     );
-    // Échap replie le panneau et rend le focus au bouton rond.
+    // Échap ailleurs ne touche pas au panneau ; Échap dedans le replie et rend le focus au bouton rond.
+    fireEvent.keyDown(document.body, { key: "Escape" });
+    expect(screen.getByRole("complementary", { name: "Copilote" })).toBeInTheDocument();
     fireEvent.keyDown(screen.getByLabelText("Votre question"), { key: "Escape" });
     expect(screen.queryByRole("complementary", { name: "Copilote" })).toBeNull();
     expect(screen.getByRole("button", { name: "Ouvrir le copilote" })).toHaveFocus();
