@@ -2,7 +2,20 @@
 
 Le musée des réussites de l'Humanité, de 2006 à 2046. Nuit de l'Info 2026.
 
-Un musée 3D en 3 salles (Réalisé 2006-2025, En cours 2026, Imaginé 2027-2046), avec une liste 2D accessible, un copilote de visite et une sentinelle des vitrines.
+Un musée 3D en 3 salles (Réalisé 2006-2025, En cours 2026, Imaginé 2027-2046), jouable à la souris, au clavier et au doigt, avec un copilote de visite, un contrôle de fiabilité du registre et une sentinelle des vitrines.
+
+## Visiter
+
+En ligne : https://heritage-2046.vercel.app/
+
+|                  | Ordinateur                                                                | Téléphone ou tablette         |
+| ---------------- | ------------------------------------------------------------------------- | ----------------------------- |
+| Entrer           | « Entrer dans le musée » capture la souris                                | « Entrer dans le musée »      |
+| Regarder         | bouger la souris                                                          | glisser le doigt sur la scène |
+| Marcher          | Z Q S D (W A S D en QWERTY) ou flèches                                    | joystick en bas à gauche      |
+| Ouvrir une œuvre | viser et cliquer, ou E                                                    | toucher le tableau            |
+| Copilote         | « Demander au copilote » dans la fiche, ou le bouton rond en bas à droite | pareil, en panneau du bas     |
+| Sortir           | Échap                                                                     | « Mode d'emploi »             |
 
 ## Défis
 
@@ -39,7 +52,7 @@ docker compose up --build   # http://localhost:3000
 | ------------ | ------------------------------------------------------- |
 | `src/domain` | Contrat partagé (`types.ts`) et logique pure testée (B) |
 | `src/scene`  | Scène 3D react-three-fiber (A)                          |
-| `src/ui`     | Composants d'interface : cartel, liste 2D, chat (C)     |
+| `src/ui`     | Interface : fiche, copilote, registre, Veilleuse        |
 | `src/app`    | Pages Next.js et route `/api/copilote`                  |
 | `src/server` | Code serveur du copilote : appel IA, cache, limite      |
 | `content`    | Fiches des œuvres en JSON (C)                           |
