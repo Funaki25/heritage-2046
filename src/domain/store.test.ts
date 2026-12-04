@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { oeuvreTest } from "./fixtures";
 import { creerStoreVisite, ETAT_INITIAL } from "./store";
 
 describe("store de la visite", () => {
@@ -38,6 +39,17 @@ describe("store de la visite", () => {
     store.getState().ouvrirOeuvre("arnm");
     expect(store.getState().oeuvreId).toBe("arnm");
     expect(store.getState().visitees).toEqual(["crispr", "arnm"]);
+  });
+
+  it("choisit une œuvre depuis la liste : salle, œuvre ouverte et visitée une seule fois", () => {
+    const store = creerStoreVisite();
+    store.getState().choisirOeuvre(oeuvreTest({ id: "neupulse", salle: "encours" }));
+    store.getState().choisirOeuvre(oeuvreTest({ id: "neupulse", salle: "encours" }));
+    expect(store.getState()).toMatchObject({
+      salle: "encours",
+      oeuvreId: "neupulse",
+      visitees: ["neupulse"],
+    });
   });
 
   it("ferme l'œuvre sans oublier les œuvres visitées", () => {

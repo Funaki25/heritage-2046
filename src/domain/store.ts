@@ -1,5 +1,5 @@
 import { createStore } from "zustand/vanilla";
-import type { Salle, Visite } from "./types";
+import type { Oeuvre, Salle, Visite } from "./types";
 
 /** État partagé de la visite (Description_du_projet.md, section 4). */
 export type EtatVisite = Visite & {
@@ -12,6 +12,8 @@ export type ActionsVisite = {
   changerSalle: (salle: Salle | null) => void;
   /** Scène (A) : touche E sur une œuvre. */
   ouvrirOeuvre: (oeuvreId: string) => void;
+  /** Liste 2D : choisit une œuvre sans s'y déplacer (salle comprise). */
+  choisirOeuvre: (oeuvre: Oeuvre) => void;
   /** Cartel (C) : fermeture du cartel. */
   fermerOeuvre: () => void;
   /** Veilleuse (B) : seuil dépassé ou revenu à la normale. */
@@ -45,6 +47,10 @@ export const creerStoreVisite = (etatInitial: EtatVisite = ETAT_INITIAL) =>
         oeuvreId,
         visitees: visitees.includes(oeuvreId) ? visitees : [...visitees, oeuvreId],
       })),
+    choisirOeuvre: ({ id, salle }) => {
+      get().changerSalle(salle);
+      get().ouvrirOeuvre(id);
+    },
     fermerOeuvre: () => set({ oeuvreId: null }),
     signalerAlerte: (alerte) => {
       if (get().alerte !== alerte) set({ alerte });
