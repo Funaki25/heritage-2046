@@ -1,5 +1,6 @@
 import { act, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { OEUVRES } from "@/domain/oeuvres";
 import { ETAT_INITIAL } from "@/domain/store";
 import { VisiteProvider } from "@/domain/VisiteProvider";
 import type { MuseeProps } from "./Musee";
@@ -24,7 +25,7 @@ describe("VisiteClient", () => {
     );
     expect(screen.getByRole("heading", { name: "Comment visiter" })).toBeInTheDocument();
     const bouton = screen.getByRole("button", { name: "Entrer dans le musée" });
-    expect(rappels.props?.declencheur).toBe(`#${bouton.id}`);
+    expect(bouton.matches(rappels.props!.declencheur)).toBe(true);
     expect(screen.getByTestId("musee-3d")).toBeInTheDocument();
   });
 
@@ -70,5 +71,35 @@ describe("VisiteClient", () => {
       "true",
     );
     expect(screen.getByLabelText("Votre question")).toBeInTheDocument();
+  });
+
+  it("montre un viseur pendant la visite", () => {
+    const { container } = render(
+      <VisiteProvider>
+        <VisiteClient />
+      </VisiteProvider>,
+    );
+    expect(screen.queryByText("Clic ou E sur un tableau")).toBeNull();
+    act(() => rappels.props?.onEntrer?.());
+    expect(screen.getByText("Clic ou E sur un tableau")).toBeInTheDocument();
+    expect(container.querySelector('[aria-hidden="true"]')).not.toBeNull();
+  });
+
+  it("affiche la fiche du tableau ouvert, sans le mode d'emploi, et passe la main au copilote", () => {
+    const oeuvre = OEUVRES[3];
+    render(
+      <VisiteProvider etatInitial={{ ...ETAT_INITIAL, salle: oeuvre.salle, oeuvreId: oeuvre.id }}>
+        <VisiteClient />
+      </VisiteProvider>,
+    );
+    expect(screen.getByRole("dialog", { name: oeuvre.titre })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Comment visiter" })).toBeNull();
+    act(() => screen.getByRole("button", { name: "Demander au copilote" }).click());
+    expect(screen.getByLabelText("Votre question")).toHaveFocus();
+    expect(
+      screen.getByText(`Œuvre regardée : ${oeuvre.titre} (${oeuvre.annee})`),
+    ).toBeInTheDocument();
+    act(() => screen.getByRole("button", { name: "Reprendre la visite" }).click());
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 });

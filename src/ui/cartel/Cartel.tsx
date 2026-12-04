@@ -1,0 +1,82 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { trouverOeuvre } from "@/domain/oeuvres";
+import { infoSalle } from "@/domain/salles";
+import { useVisite, useVisiteApi } from "@/domain/VisiteProvider";
+import { EPOQUES } from "../palette";
+import { CLASSE_BOUTON, CLASSE_SIGNALETIQUE } from "../Panneau";
+
+/** Attribut des boutons qui (re)capturent la souris pour marcher dans le musée. */
+export const ATTRIBUT_ENTRER = "data-entrer-musee";
+export const SELECTEUR_ENTRER = `[${ATTRIBUT_ENTRER}]`;
+
+type Props = Readonly<{ onCopilote: () => void }>;
+
+/** Fiche de l'œuvre ouverte dans la visite (clic ou E sur un tableau). Échap la ferme. */
+export function Cartel({ onCopilote }: Props) {
+  const oeuvre = trouverOeuvre(useVisite((s) => s.oeuvreId));
+  const api = useVisiteApi();
+  const titre = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    if (!oeuvre) return;
+    titre.current?.focus();
+    const echap = (e: KeyboardEvent) => {
+      if (e.key === "Escape") api.getState().fermerOeuvre();
+    };
+    document.addEventListener("keydown", echap);
+    return () => document.removeEventListener("keydown", echap);
+  }, [oeuvre, api]);
+
+  if (!oeuvre) return null;
+  const salle = infoSalle(oeuvre.salle);
+  const fermer = () => api.getState().fermerOeuvre();
+
+  return (
+    <section
+      role="dialog"
+      aria-labelledby="cartel-titre"
+      className="absolute top-3 left-3 z-20 flex max-h-[calc(100dvh-1.5rem)] w-[min(32rem,calc(100vw-1.5rem))] flex-col gap-3 overflow-y-auto rounded-xl border-l-4 bg-panneau/95 p-5 text-texte"
+      style={{ borderLeftColor: EPOQUES[oeuvre.salle].accent }}
+    >
+      <p className={CLASSE_SIGNALETIQUE}>
+        Salle {salle.nom} · {oeuvre.annee} · {oeuvre.statut}
+      </p>
+      <h2 id="cartel-titre" ref={titre} tabIndex={-1} className="text-2xl font-semibold">
+        {oeuvre.titre}
+      </h2>
+      {salle.fiction && (
+        <p className="font-semibold" style={{ color: EPOQUES.imagine.accent }}>
+          Fiction : ce futur est imaginé par notre équipe, ce n&apos;est pas un fait.
+        </p>
+      )}
+      <p>{oeuvre.resume}</p>
+      <h3 className="font-semibold">Pourquoi c&apos;est important</h3>
+      <p className="text-texte-doux">{oeuvre.importance}</p>
+      <h3 className="font-semibold">Ce que vous pouvez faire en 2026</h3>
+      <p className="text-texte-doux">{oeuvre.action2026}</p>
+      {oeuvre.source && (
+        <p className="text-sm">
+          Source :{" "}
+          <a href={oeuvre.source} target="_blank" rel="noopener noreferrer" className="underline">
+            {new URL(oeuvre.source).hostname}
+          </a>
+        </p>
+      )}
+      <div className="flex flex-wrap gap-2">
+        <button type="button" onClick={onCopilote} className={CLASSE_BOUTON}>
+          Demander au copilote
+        </button>
+        <button
+          type="button"
+          onClick={fermer}
+          {...{ [ATTRIBUT_ENTRER]: "" }}
+          className={CLASSE_BOUTON}
+        >
+          Reprendre la visite
+        </button>
+      </div>
+    </section>
+  );
+}
