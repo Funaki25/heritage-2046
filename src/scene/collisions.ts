@@ -53,7 +53,9 @@ export function contraindre(
   if (estPraticable(voulue, rects)) return voulue;
   let meilleure = depart;
   let distance = Infinity;
-  for (const zone of rects.filter((r) => contient(r, depart))) {
+  // Appelé à chaque image (60 fps) : on évite le tableau temporaire de filter.
+  for (const zone of rects) {
+    if (!contient(zone, depart)) continue;
     const candidate = ramener(zone, voulue);
     const d = Math.hypot(candidate.x - voulue.x, candidate.z - voulue.z);
     if (d < distance) {

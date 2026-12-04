@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { contraindre, estPraticable, MARGE, zoneCourante } from "./collisions";
+import { contraindre, estPraticable, MARGE, zoneCourante, zonesPraticables } from "./collisions";
 
 describe("estPraticable", () => {
   it("accepte le départ et le centre des salles", () => {
@@ -86,5 +86,11 @@ describe("zoneCourante", () => {
     expect(zoneCourante(-14).id).toBe("realise");
     expect(zoneCourante(1).id).toBe("entree");
     expect(zoneCourante(-99).id).toBe("imagine");
+  });
+});
+
+describe("zones praticables", () => {
+  it("garde la géométrie des zones non modifiable", () => {
+    expect(Object.isFrozen(zonesPraticables())).toBe(true);
   });
 });
