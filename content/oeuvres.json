@@ -11,9 +11,9 @@
     "action2026": "Prolongez la vie de votre téléphone : réparez-le avant de le remplacer.",
     "image": {
       "src": "/images/realise/iphone.webp",
-      "alt": "Un iPhone noir vu de face, écran d'accueil allumé, sur fond blanc",
-      "credit": "Kenneth Cheung / iStock by Getty Images",
-      "licence": ""
+      "alt": "Un iPhone de première génération vu de dos",
+      "credit": "Carl Berkeley from Riverside California, via Wikimedia Commons",
+      "licence": "CC BY-SA 2.0"
     },
     "source": "https://apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/"
   },
@@ -29,9 +29,9 @@
     "action2026": "Avant d'utiliser une technologie, comparez ce qu'elle apporte et ce qu'elle coûte.",
     "image": {
       "src": "/images/realise/bitcoin.webp",
-      "alt": "Une pièce de bitcoin dorée devant une courbe boursière floue",
-      "credit": "Nastco / iStock by Getty Images",
-      "licence": ""
+      "alt": "Une pièce physique marquée Bitcoin",
+      "credit": "Tiberiandusk, via Wikimedia Commons",
+      "licence": "CC BY-SA 4.0"
     },
     "source": "https://cryptoslate.com/guides/when-was-bitcoin-invented/"
   },
@@ -47,9 +47,9 @@
     "action2026": "Informez-vous et prenez part aux débats de bioéthique.",
     "image": {
       "src": "/images/realise/crispr.webp",
-      "alt": "Une double hélice d'ADN vue à travers une loupe",
-      "credit": "quantic69 / iStock by Getty Images",
-      "licence": ""
+      "alt": "Illustration d'un brin d'ADN et d'outils étiquetés CRISPR",
+      "credit": "Ernesto del Aguila III, NHGRI, via Wikimedia Commons",
+      "licence": "Public domain"
     },
     "source": "https://www.nobelprize.org/prizes/chemistry/2020/press-release/"
   },
@@ -65,9 +65,9 @@
     "action2026": "Informez-vous sur les débris spatiaux et l'usage durable des orbites.",
     "image": {
       "src": "/images/realise/falcon9-atterrissage.webp",
-      "alt": "Une fusée Falcon 9 surmontée de la capsule Crew Dragon, dans son hangar",
-      "credit": "EvgeniyQ / iStock by Getty Images",
-      "licence": ""
+      "alt": "Un premier étage de Falcon 9 debout sur sa zone d'atterrissage au coucher du soleil",
+      "credit": "SpaceX Photos, via Wikimedia Commons",
+      "licence": "CC0"
     },
     "source": "https://www.space.com/31420-spacex-rocket-landing-success.html",
     "objet3d": "Booster vertical posé sur ses pieds d'atterrissage"
@@ -84,9 +84,9 @@
     "action2026": "Découvrez les qubits avec un simulateur en ligne.",
     "image": {
       "src": "/images/realise/bristlecone.webp",
-      "alt": "Rendu 3D d'un ordinateur quantique doré",
-      "credit": "PhonlamaiPhoto / iStock by Getty Images",
-      "licence": ""
+      "alt": "Illustration : une puce dorée au centre d'un réseau de points lumineux bleus",
+      "credit": "Illustration générée par IA (Canva (génération pilotée par Claude))",
+      "licence": "Image générée par IA, soumise aux conditions de l'outil"
     },
     "source": "https://research.google/blog/a-preview-of-bristlecone-googles-new-quantum-processor/",
     "objet3d": "Puce dorée et métallique entourée d'un réseau de nœuds lumineux"
@@ -103,9 +103,9 @@
     "action2026": "Soutenez la recherche et vérifiez vos informations de santé.",
     "image": {
       "src": "/images/realise/vaccins-arnm.webp",
-      "alt": "Un flacon de vaccin à ARN messager et une seringue sur fond bleu",
-      "credit": "MicroStockHub / iStock by Getty Images",
-      "licence": ""
+      "alt": "Un flacon étiqueté vaccin à ARNm",
+      "credit": "Spencerbdavis, via Wikimedia Commons",
+      "licence": "CC BY 4.0"
     },
     "source": "https://www.nobelprize.org/prizes/medicine/2023/press-release/"
   },
@@ -121,9 +121,9 @@
     "action2026": "Découvrez les images publiques des missions spatiales.",
     "image": {
       "src": "/images/realise/ingenuity.webp",
-      "alt": "Illustration d'un module de descente posé sur le sol rouge de Mars",
-      "credit": "3DSculptor / iStock by Getty Images",
-      "licence": ""
+      "alt": "L'hélicoptère Ingenuity posé sur le sol martien",
+      "credit": "NASA/JPL-Caltech/MSSS, via Wikimedia Commons",
+      "licence": "Public domain"
     },
     "source": "https://nasa.gov/press-release/nasa-s-ingenuity-mars-helicopter-succeeds-in-historic-first-flight"
   },
@@ -139,9 +139,9 @@
     "action2026": "Utilisez l'IA en vérifiant ses réponses.",
     "image": {
       "src": "/images/realise/chatgpt.webp",
-      "alt": "Un écran de téléphone affichant des applications d'IA, dont ChatGPT",
-      "credit": "alexsl / iStock by Getty Images",
-      "licence": ""
+      "alt": "Illustration : une personne vue de dos discute avec un assistant sur un ordinateur portable",
+      "credit": "Illustration générée par IA (Canva (génération pilotée par Claude))",
+      "licence": "Image générée par IA, soumise aux conditions de l'outil"
     },
     "source": "https://openai.com/index/chatgpt/"
   },
@@ -157,9 +157,9 @@
     "action2026": "Informez-vous sur ce syndrome pour combattre les idées reçues.",
     "image": {
       "src": "/images/encours/neupulse.webp",
-      "alt": "Un kit d'appareil médical de diagnostic posé sur fond blanc",
-      "credit": "Askolds / iStock by Getty Images",
-      "licence": ""
+      "alt": "Illustration : un bracelet au poignet émettant de petites ondes bleues",
+      "credit": "Illustration générée par IA (Canva (génération pilotée par Claude))",
+      "licence": "Image générée par IA, soumise aux conditions de l'outil"
     },
     "source": "https://www.nottingham.ac.uk/news/new-wrist-stimulation-device-is-bringing-relief-for-people-with-tourettes"
   },
@@ -175,9 +175,9 @@
     "action2026": "Participez aux dépistages recommandés et soutenez la recherche.",
     "image": {
       "src": "/images/encours/vaccin-cancer.webp",
-      "alt": "Illustration d'une tumeur bleue à côté d'un flacon de vaccin et d'une seringue",
-      "credit": "Alena Butusava / iStock by Getty Images",
-      "licence": ""
+      "alt": "Des lymphocytes T entourant une cellule cancéreuse, au microscope",
+      "credit": "NIH Image Gallery, via Wikimedia Commons",
+      "licence": "CC BY-SA 4.0"
     },
     "source": "https://www.aacr.org/blog/2026/10/26/from-promise-to-proof-personalized-melanoma-mrna-vaccine-delivers-phase-iii-success/"
   },
@@ -193,9 +193,9 @@
     "action2026": "Explorez les images d'observation de la Terre en accès libre.",
     "image": {
       "src": "/images/encours/satellites-ia.webp",
-      "alt": "La Terre vue de l'espace, parcourue de flux de données lumineux",
-      "credit": "imaginima / iStock by Getty Images",
-      "licence": ""
+      "alt": "De petits satellites largués depuis la station spatiale (illustration, pas Φsat-2)",
+      "credit": "Expedition 38 crew member Steve Jurvetson from Menlo Park, USA, via Wikimedia Commons",
+      "licence": "Public domain"
     },
     "source": "https://www.esa.int/Applications/Observing_the_Earth/Phsat-2/Phsat-2_begins_science_phase_for_AI_Earth_images"
   },
@@ -211,9 +211,9 @@
     "action2026": "Curiosité : découvrez Lean et la preuve assistée par ordinateur.",
     "image": {
       "src": "/images/encours/riemann.webp",
-      "alt": "Rendu 3D d'un robot devant une interface d'apprentissage",
-      "credit": "PhonlamaiPhoto / iStock by Getty Images",
-      "licence": ""
+      "alt": "Représentation colorée de la fonction zêta de Riemann",
+      "credit": "Nschloe, via Wikimedia Commons",
+      "licence": "CC BY-SA 4.0"
     },
     "source": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
   },
@@ -229,9 +229,9 @@
     "action2026": "Pour vos trajets, regardez d'abord les mobilités sobres.",
     "image": {
       "src": "/images/encours/roadster-volant.webp",
-      "alt": "Une voiture de sport blanche soulevée dans la nuit par deux jets de propulsion",
-      "credit": "",
-      "licence": ""
+      "alt": "Illustration : une voiture de sport imaginaire soulevée par des jets d'air au-dessus d'une piste",
+      "credit": "Illustration générée par IA (Canva (génération pilotée par Claude))",
+      "licence": "Image générée par IA, soumise aux conditions de l'outil"
     },
     "source": "https://www.dezeen.com/2026/10/16/tesla-launches-flying-roadster-concept-car/"
   },
@@ -247,9 +247,9 @@
     "action2026": "Intéressez-vous aux règles qui encadrent les ressources spatiales.",
     "image": {
       "src": "/images/encours/ressources-lunaires.webp",
-      "alt": "La surface de la Lune criblée de cratères, sur un ciel étoilé",
-      "credit": "Alones Creative / iStock by Getty Images",
-      "licence": ""
+      "alt": "Mosaïque du pôle sud de la Lune et de ses cratères",
+      "credit": "NASA/GSFC/Arizona State University, via Wikimedia Commons",
+      "licence": "Public domain"
     },
     "source": "https://www.planetary.org/space-missions/change-7"
   },
@@ -265,9 +265,9 @@
     "action2026": "Débattez de la place des robots au travail.",
     "image": {
       "src": "/images/encours/robot-iron.webp",
-      "alt": "Un robot humanoïde gris debout sur fond noir",
-      "credit": "",
-      "licence": ""
+      "alt": "Illustration : un robot humanoïde blanc et gris dans une salle claire",
+      "credit": "Illustration générée par IA (Canva (génération pilotée par Claude))",
+      "licence": "Image générée par IA, soumise aux conditions de l'outil"
     },
     "source": "https://www.talkandroid.com/536581-xpeng-iron-humanoid-robot-news/"
   },
@@ -283,9 +283,9 @@
     "action2026": "Informez-vous sur la position de votre pays et soutenez la protection de l'océan.",
     "image": {
       "src": "/images/encours/traite-haute-mer.webp",
-      "alt": "Illustration de la Terre et de ses océans, sur le thème du climat",
-      "credit": "Torsten Asmus / iStock by Getty Images",
-      "licence": ""
+      "alt": "Une baleine à bosse nageant en pleine mer",
+      "credit": "National Marine Sanctuaries, via Wikimedia Commons",
+      "licence": "Public domain"
     },
     "source": "https://oceans-and-fisheries.ec.europa.eu/news/high-seas-treaty-enters-force-milestone-ocean-conservation-2026-01-16_en"
   },
@@ -301,9 +301,9 @@
     "action2026": "Réduisez vos consommations inutiles dès maintenant.",
     "image": {
       "src": "/images/imagine/energie-propre.webp",
-      "alt": "Village imaginaire éclairé la nuit grâce à des panneaux solaires et des batteries",
-      "credit": "",
-      "licence": ""
+      "alt": "Illustration : un village éclairé la nuit par une énergie propre",
+      "credit": "Illustration générée par IA (Gemini)",
+      "licence": "Image générée par IA, soumise aux conditions de l'outil"
     }
   },
   {
@@ -318,9 +318,9 @@
     "action2026": "Soutenez la recherche en santé et son encadrement éthique.",
     "image": {
       "src": "/images/imagine/nanorobots.webp",
-      "alt": "Vue imaginaire de nanorobots parmi les globules rouges d'un vaisseau sanguin",
-      "credit": "",
-      "licence": ""
+      "alt": "Illustration : des nanorobots traitant une cellule dans un vaisseau sanguin",
+      "credit": "Illustration générée par IA (Gemini)",
+      "licence": "Image générée par IA, soumise aux conditions de l'outil"
     }
   },
   {
@@ -335,9 +335,9 @@
     "action2026": "Participez à un jardin partagé ou à un projet d'énergie citoyenne.",
     "image": {
       "src": "/images/imagine/villes-autonomes.webp",
-      "alt": "Ville imaginaire aux toits couverts de panneaux solaires, de serres et de potagers",
-      "credit": "",
-      "licence": ""
+      "alt": "Illustration : une ville aux toits couverts de jardins et de panneaux solaires",
+      "credit": "Illustration générée par IA (Gemini)",
+      "licence": "Image générée par IA, soumise aux conditions de l'outil"
     }
   },
   {
@@ -352,9 +352,9 @@
     "action2026": "Demandez des transports accessibles dans votre territoire.",
     "image": {
       "src": "/images/imagine/transport-aerien-electrique.webp",
-      "alt": "Appareil électrique imaginaire à quatre rotors se posant près d'un village de montagne",
-      "credit": "",
-      "licence": ""
+      "alt": "Illustration : deux soignants poussent un brancard vers un appareil électrique posé près d'un village de montagne",
+      "credit": "Illustration générée par IA (Canva (génération pilotée par Claude))",
+      "licence": "Image générée par IA, soumise aux conditions de l'outil"
     }
   },
   {
@@ -369,9 +369,9 @@
     "action2026": "Découvrez les métiers de la physique et de l'énergie.",
     "image": {
       "src": "/images/imagine/fusion.webp",
-      "alt": "Réacteur à fusion imaginaire où brille un anneau de plasma, observé par des scientifiques",
-      "credit": "",
-      "licence": ""
+      "alt": "Illustration : des scientifiques observant le plasma d'un réacteur à fusion",
+      "credit": "Illustration générée par IA (ChatGPT)",
+      "licence": "Image générée par IA, soumise aux conditions de l'outil"
     }
   },
   {
@@ -386,9 +386,9 @@
     "action2026": "Rejoignez un club d'astronomie ou de robotique.",
     "image": {
       "src": "/images/imagine/base-lunaire.webp",
-      "alt": "Base lunaire imaginaire avec dômes, serres et panneaux solaires, la Terre dans le ciel",
-      "credit": "",
-      "licence": ""
+      "alt": "Illustration : une base lunaire avec des serres, des astronautes et la Terre dans le ciel",
+      "credit": "Illustration générée par IA (ChatGPT)",
+      "licence": "Image générée par IA, soumise aux conditions de l'outil"
     }
   },
   {
@@ -403,9 +403,9 @@
     "action2026": "Partagez une compétence ou accompagnez un élève.",
     "image": {
       "src": "/images/imagine/education.webp",
-      "alt": "Classe imaginaire où des élèves apprennent sur tablette, avec un casque ou sur ordinateur",
-      "credit": "",
-      "licence": ""
+      "alt": "Illustration : une classe où des élèves apprennent avec des tablettes, aidés par une enseignante",
+      "credit": "Illustration générée par IA (ChatGPT)",
+      "licence": "Image générée par IA, soumise aux conditions de l'outil"
     }
   },
   {
@@ -420,9 +420,9 @@
     "action2026": "Laissez une place au vivant : plantez local et protégez les milieux.",
     "image": {
       "src": "/images/imagine/biodiversite.webp",
-      "alt": "Paysage restauré au crépuscule : rivière, fleurs, oiseaux et potagers",
-      "credit": "",
-      "licence": ""
+      "alt": "Illustration : un paysage restauré avec rivière, fleurs, oiseaux et cultures",
+      "credit": "Illustration générée par IA (Canva (génération pilotée par Claude))",
+      "licence": "Image générée par IA, soumise aux conditions de l'outil"
     }
   }
 ]

@@ -6,6 +6,7 @@ import { repondreSansIA } from "@/domain/copilote/sansIA";
 import { OEUVRES, trouverOeuvre } from "@/domain/oeuvres";
 import { useVisite } from "@/domain/VisiteProvider";
 import { CLASSE_BOUTON } from "../Panneau";
+import { Ecriture } from "./Ecriture";
 
 export const QUESTIONS_JURY = [
   "Que montre cette œuvre ?",
@@ -148,7 +149,9 @@ export function Copilote({ choixOeuvre = false, envoyer = envoyerAuServeur }: Pr
                 className="rounded-lg border border-bordure bg-fond p-3"
               >
                 <p className="font-semibold">{e.question}</p>
-                <p>{e.reponse}</p>
+                <p>
+                  <Ecriture texte={e.reponse} />
+                </p>
                 <p className="text-xs text-texte-doux">
                   {e.mode === "ia"
                     ? "Réponse IA (gpt-oss-20b), à partir de la fiche"

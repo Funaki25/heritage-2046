@@ -45,9 +45,11 @@ Ne **jamais** ajouter de `sonar-project.properties` ni d'exclusion SonarCloud : 
 
 ### Ajouter l'image d'une œuvre
 
-1. Déposer le fichier dans `public/images/<id>.webp` (`<id>` = l'`id` de la fiche), 1024 px de large au maximum. Format 3:2 conseillé : sinon l'image est recadrée au centre, jamais déformée.
-2. Dans `content/oeuvres.json`, remplir `image.src` (`"/images/<id>.webp"`), `image.credit` et `image.licence` (image libre de droits uniquement).
-3. `npm run dev` puis `/visite` : le tableau remplace l'aplat « Image à venir ». Si le chemin est faux, l'aplat reste affiché : vérifier le nom du fichier.
+1. Déposer le fichier dans `public/images/<salle>/<id>.webp` (`<id>` = l'`id` de la fiche), 1024 px au maximum. Format 3:2 conseillé : sinon l'image est recadrée au centre, jamais déformée.
+2. **Uniquement** une image du domaine public, sous licence libre (CC0, CC BY, CC BY-SA) ou générée par IA par l'équipe. Jamais de photo de banque d'images (iStock, Getty, Shutterstock…) ni d'image trouvée sur un moteur de recherche.
+3. Dans `content/oeuvres.json`, remplir `image.src`, `image.alt`, `image.credit` et `image.licence`.
+4. Dans `content/credits-images.json`, ajouter le crédit complet : `lienLicence` et `page` (obligatoires pour CC BY et CC BY-SA), `modifications` (« Redimensionnée et convertie en WebP »), ou `outil` pour une image générée par IA. Le test `creditsImages.test.ts` refuse une image sans fichier, sans texte alternatif ou sans crédit complet.
+5. `npm run dev` puis `/visite` : le tableau remplace l'aplat « Image à venir », et sa fiche affiche le crédit. Si le chemin est faux, l'aplat reste affiché : vérifier le nom du fichier.
 
 ## Secrets
 

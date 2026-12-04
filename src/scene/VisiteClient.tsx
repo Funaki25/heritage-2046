@@ -7,6 +7,7 @@ import { useVisite } from "@/domain/VisiteProvider";
 import { infoSalle } from "@/domain/salles";
 import { ATTRIBUT_ENTRER, Cartel, SELECTEUR_ENTRER } from "@/ui/cartel/Cartel";
 import { Copilote } from "@/ui/copilote/Copilote";
+import { IconeCopilote, IconeFermer } from "@/ui/copilote/IconeCopilote";
 
 // ssr: false n'est permis que dans un composant client (doc officielle Next.js) :
 // Three.js a besoin du navigateur (WebGL).
@@ -46,13 +47,11 @@ export function VisiteClient() {
       </output>
       {dedans && (
         <div
+          data-testid="viseur"
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 flex items-center justify-center"
         >
           <div className="size-2 rounded-full bg-white/90 ring-2 ring-black/60" />
-          <p className="absolute top-[calc(50%+1.25rem)] rounded bg-black/60 px-2 text-sm text-white">
-            Clic ou E sur un tableau
-          </p>
         </div>
       )}
       <Cartel
@@ -65,25 +64,43 @@ export function VisiteClient() {
           }
         }}
       />
-      <aside
-        aria-label="Copilote"
-        className="absolute top-3 right-3 z-10 flex max-h-[calc(100dvh-1.5rem)] w-[min(24rem,calc(100vw-1.5rem))] flex-col gap-3 overflow-y-auto rounded-xl border border-bordure bg-panneau/95 p-4 text-texte"
-      >
-        <button
-          type="button"
-          aria-expanded={copiloteOuvert}
-          aria-controls="copilote-visite"
-          onClick={() => setCopiloteOuvert((o) => !o)}
-          className="self-end text-sm font-semibold underline"
+      {copiloteOuvert ? (
+        <aside
+          aria-label="Copilote"
+          className="absolute top-3 right-3 z-10 flex max-h-[calc(100dvh-1.5rem)] w-[min(24rem,calc(100vw-1.5rem))] flex-col gap-3 overflow-y-auto rounded-xl border border-bordure bg-panneau/95 p-4 text-texte"
         >
-          {copiloteOuvert ? "Replier le copilote" : "Ouvrir le copilote"}
-        </button>
-        {copiloteOuvert && (
+          <header className="flex items-center gap-3">
+            <IconeCopilote className="size-9 text-imagine" />
+            <h2 className="flex-1 text-lg font-semibold">Copilote de visite</h2>
+            <button
+              type="button"
+              aria-expanded="true"
+              aria-controls="copilote-visite"
+              aria-label="Replier le copilote"
+              title="Replier le copilote"
+              onClick={() => setCopiloteOuvert(false)}
+              className="rounded-full p-1.5 hover:bg-fond"
+            >
+              <IconeFermer className="size-5" />
+            </button>
+          </header>
           <div id="copilote-visite">
             <Copilote />
           </div>
-        )}
-      </aside>
+        </aside>
+      ) : (
+        <button
+          type="button"
+          aria-expanded="false"
+          aria-controls="copilote-visite"
+          aria-label="Ouvrir le copilote"
+          title="Ouvrir le copilote"
+          onClick={() => setCopiloteOuvert(true)}
+          className="absolute right-4 bottom-4 z-10 grid size-16 place-items-center rounded-full border-2 border-imagine bg-panneau text-imagine shadow-lg shadow-black/50 transition hover:scale-105"
+        >
+          <IconeCopilote className="size-10" />
+        </button>
+      )}
       {!dedans && !oeuvreOuverte && (
         <div className="absolute inset-0 flex items-center justify-center bg-black/70 p-6">
           <section

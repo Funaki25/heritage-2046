@@ -71,18 +71,22 @@ describe("VisiteClient", () => {
       "true",
     );
     expect(screen.getByLabelText("Votre question")).toBeInTheDocument();
+    // Le bouton est une icône de bibliothécaire-robot, nommée pour les lecteurs d'écran.
+    act(() => screen.getByRole("button", { name: "Replier le copilote" }).click());
+    const icone = screen.getByRole("button", { name: "Ouvrir le copilote" });
+    expect(icone.textContent).toBe("");
+    expect(icone.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
   });
 
-  it("montre un viseur pendant la visite", () => {
-    const { container } = render(
+  it("montre un simple viseur pendant la visite, sans texte collé au pointeur", () => {
+    render(
       <VisiteProvider>
         <VisiteClient />
       </VisiteProvider>,
     );
-    expect(screen.queryByText("Clic ou E sur un tableau")).toBeNull();
+    expect(screen.queryByTestId("viseur")).toBeNull();
     act(() => rappels.props?.onEntrer?.());
-    expect(screen.getByText("Clic ou E sur un tableau")).toBeInTheDocument();
-    expect(container.querySelector('[aria-hidden="true"]')).not.toBeNull();
+    expect(screen.getByTestId("viseur").textContent).toBe("");
   });
 
   it("affiche la fiche du tableau ouvert, sans le mode d'emploi, et passe la main au copilote", () => {

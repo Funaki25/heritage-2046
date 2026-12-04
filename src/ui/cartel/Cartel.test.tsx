@@ -31,7 +31,10 @@ describe("Cartel", () => {
   it("présente l'œuvre ouverte : titre, salle, texte, importance, geste 2026 et source", () => {
     monter(reelle.id);
     const titre = screen.getByRole("heading", { level: 2, name: reelle.titre });
-    expect(screen.getByRole("dialog", { name: reelle.titre })).toBeInTheDocument();
+    const fiche = screen.getByRole("dialog", { name: reelle.titre });
+    // Élément <dialog> natif, ouvert sans être modal (Sonar S6819).
+    expect(fiche.tagName).toBe("DIALOG");
+    expect(fiche).toHaveAttribute("open");
     expect(titre).toHaveFocus();
     expect(
       screen.getByText(`Salle Réalisé · ${reelle.annee} · ${reelle.statut}`),
@@ -64,5 +67,25 @@ describe("Cartel", () => {
     expect(reprendre.matches(SELECTEUR_ENTRER)).toBe(true);
     fireEvent.click(reprendre);
     expect(screen.getByText("Œuvre ouverte : aucune")).toBeInTheDocument();
+  });
+
+  it("crédite l'image : auteur, licence avec son lien, modifications et fichier original", () => {
+    monter("iphone");
+    expect(screen.getByText(/Image : Carl Berkeley/)).toHaveTextContent(
+      "Redimensionnée et convertie en WebP",
+    );
+    expect(screen.getByRole("link", { name: "CC BY-SA 2.0" })).toHaveAttribute(
+      "href",
+      "https://creativecommons.org/licenses/by-sa/2.0",
+    );
+    expect(screen.getByRole("link", { name: "Fichier original" }).getAttribute("href")).toMatch(
+      /^https:\/\/commons\.wikimedia\.org\//,
+    );
+  });
+
+  it("indique qu'une illustration est générée par IA", () => {
+    monter("fusion");
+    expect(screen.getByText(/Image : Illustration générée par IA \(ChatGPT\)/)).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Fichier original" })).not.toBeInTheDocument();
   });
 });
