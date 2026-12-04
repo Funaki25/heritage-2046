@@ -31,7 +31,10 @@ describe("Cartel", () => {
   it("présente l'œuvre ouverte : titre, salle, texte, importance, geste 2026 et source", () => {
     monter(reelle.id);
     const titre = screen.getByRole("heading", { level: 2, name: reelle.titre });
-    expect(screen.getByRole("dialog", { name: reelle.titre })).toBeInTheDocument();
+    const fiche = screen.getByRole("dialog", { name: reelle.titre });
+    // Élément <dialog> natif, ouvert sans être modal (Sonar S6819).
+    expect(fiche.tagName).toBe("DIALOG");
+    expect(fiche).toHaveAttribute("open");
     expect(titre).toHaveFocus();
     expect(
       screen.getByText(`Salle Réalisé · ${reelle.annee} · ${reelle.statut}`),

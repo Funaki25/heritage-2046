@@ -13,7 +13,10 @@ export const SELECTEUR_ENTRER = `[${ATTRIBUT_ENTRER}]`;
 
 type Props = Readonly<{ onCopilote: () => void }>;
 
-/** Fiche de l'œuvre ouverte dans la visite (clic ou E sur un tableau). Échap la ferme. */
+/**
+ * Fiche de l'œuvre ouverte dans la visite (clic ou E sur un tableau), dans un <dialog> natif
+ * non modal : la scène reste visible et le copilote reste utilisable. Échap la ferme.
+ */
 export function Cartel({ onCopilote }: Props) {
   const oeuvre = trouverOeuvre(useVisite((s) => s.oeuvreId));
   const api = useVisiteApi();
@@ -34,10 +37,10 @@ export function Cartel({ onCopilote }: Props) {
   const fermer = () => api.getState().fermerOeuvre();
 
   return (
-    <section
-      role="dialog"
+    <dialog
+      open
       aria-labelledby="cartel-titre"
-      className="absolute top-3 left-3 z-20 flex max-h-[calc(100dvh-1.5rem)] w-[min(32rem,calc(100vw-1.5rem))] flex-col gap-3 overflow-y-auto rounded-xl border-l-4 bg-panneau/95 p-5 text-texte"
+      className="absolute top-3 right-auto bottom-auto left-3 z-20 m-0 flex max-h-[calc(100dvh-1.5rem)] w-[min(32rem,calc(100vw-1.5rem))] flex-col gap-3 overflow-y-auto rounded-xl border-0 border-l-4 border-solid bg-panneau/95 p-5 text-texte"
       style={{ borderLeftColor: EPOQUES[oeuvre.salle].accent }}
     >
       <p className={CLASSE_SIGNALETIQUE}>
@@ -77,6 +80,6 @@ export function Cartel({ onCopilote }: Props) {
           Reprendre la visite
         </button>
       </div>
-    </section>
+    </dialog>
   );
 }
