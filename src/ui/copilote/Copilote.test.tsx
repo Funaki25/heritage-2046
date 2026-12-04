@@ -54,6 +54,16 @@ describe("Copilote", () => {
     expect(champ).toHaveValue("");
   });
 
+  it("efface la conversation pour repartir de zéro", async () => {
+    monter({ choixOeuvre: true, envoyer: ia() });
+    expect(screen.queryByRole("button", { name: "Effacer la conversation" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: QUESTIONS_JURY[0] }));
+    expect(await screen.findByText("Réponse IA")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Effacer la conversation" }));
+    expect(screen.queryByText("Réponse IA")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Effacer la conversation" })).toBeNull();
+  });
+
   it("envoie l'œuvre choisie dans la liste sur l'accueil", async () => {
     const envoyer = ia();
     monter({ choixOeuvre: true, envoyer });

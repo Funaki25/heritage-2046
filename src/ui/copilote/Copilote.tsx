@@ -164,6 +164,16 @@ export function Copilote({ choixOeuvre = false, envoyer = envoyerAuServeur }: Pr
       <div aria-live="polite" className="flex flex-col gap-3">
         {attente && <p className="text-texte-doux">Le copilote cherche dans la fiche…</p>}
         {echanges.length > 0 && (
+          <button
+            type="button"
+            onClick={() => setEchanges([])}
+            disabled={attente}
+            className={`${CLASSE_BOUTON} text-sm`}
+          >
+            Effacer la conversation
+          </button>
+        )}
+        {echanges.length > 0 && (
           <ol className="flex flex-col gap-3">
             {echanges.map((e, i) => (
               <li
