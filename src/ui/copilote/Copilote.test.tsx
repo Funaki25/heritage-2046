@@ -37,12 +37,29 @@ describe("Copilote", () => {
     });
   });
 
+  it("envoie avec Entrée et va à la ligne avec Maj+Entrée", async () => {
+    const envoyer = ia();
+    monter({ choixOeuvre: true, envoyer });
+    const champ = screen.getByLabelText("Votre question");
+    fireEvent.change(champ, { target: { value: "Qui l'a inventé ?" } });
+    fireEvent.keyDown(champ, { key: "Enter", shiftKey: true });
+    expect(envoyer).not.toHaveBeenCalled();
+    fireEvent.keyDown(champ, { key: "Enter" });
+    await waitFor(() =>
+      expect(envoyer).toHaveBeenCalledWith(
+        expect.objectContaining({ question: "Qui l'a inventé ?" }),
+      ),
+    );
+    expect(await screen.findByText("Réponse IA")).toBeInTheDocument();
+    expect(champ).toHaveValue("");
+  });
+
   it("envoie l'œuvre choisie dans la liste sur l'accueil", async () => {
     const envoyer = ia();
     monter({ choixOeuvre: true, envoyer });
     fireEvent.change(screen.getByLabelText("Œuvre"), { target: { value: OEUVRES[20].id } });
     fireEvent.change(screen.getByLabelText("Votre question"), { target: { value: "Pourquoi ?" } });
-    expect(screen.getByText("10 / 500 caractères")).toBeInTheDocument();
+    expect(screen.getByText("10 / 500 caractères · Entrée pour envoyer")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Demander" }));
     await waitFor(() =>
       expect(envoyer).toHaveBeenCalledWith(expect.objectContaining({ oeuvreId: OEUVRES[20].id })),
