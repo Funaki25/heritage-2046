@@ -29,6 +29,7 @@ export function VisiteClient() {
   const [manette] = useState(creerManette);
   const [copiloteOuvert, setCopiloteOuvert] = useState(false);
   const questionDemandee = useRef(false);
+  const rendreFocus = useRef(false);
   const salle = useVisite((s) => s.salle);
   const oeuvreOuverte = useVisite((s) => s.oeuvreId) !== null;
 
@@ -90,6 +91,13 @@ export function VisiteClient() {
       {copiloteOuvert ? (
         <aside
           aria-label="Copilote"
+          onKeyDown={(e) => {
+            // Échap replie le panneau et rend le focus au bouton du copilote.
+            if (e.key !== "Escape") return;
+            e.stopPropagation();
+            rendreFocus.current = true;
+            setCopiloteOuvert(false);
+          }}
           className="absolute inset-x-3 bottom-3 z-30 flex max-h-[45dvh] flex-col gap-3 overflow-y-auto overscroll-contain rounded-xl border border-bordure bg-panneau/95 p-4 text-texte sm:top-3 sm:right-3 sm:bottom-auto sm:left-auto sm:max-h-[calc(100dvh-1.5rem)] sm:w-[min(24rem,calc(100vw-1.5rem))]"
         >
           <header className="flex items-center gap-3">
@@ -113,6 +121,12 @@ export function VisiteClient() {
         </aside>
       ) : (
         <button
+          ref={(bouton) => {
+            if (bouton && rendreFocus.current) {
+              rendreFocus.current = false;
+              bouton.focus();
+            }
+          }}
           type="button"
           aria-expanded="false"
           aria-controls="copilote-visite"
