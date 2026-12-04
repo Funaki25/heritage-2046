@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { creditImage } from "@/domain/creditsImages";
 import { trouverOeuvre } from "@/domain/oeuvres";
 import { infoSalle } from "@/domain/salles";
 import { useVisite, useVisiteApi } from "@/domain/VisiteProvider";
@@ -67,6 +68,7 @@ export function Cartel({ onCopilote }: Props) {
           </a>
         </p>
       )}
+      <CreditDeLImage id={oeuvre.id} />
       <div className="flex flex-wrap gap-2">
         <button type="button" onClick={onCopilote} className={CLASSE_BOUTON}>
           Demander au copilote
@@ -81,5 +83,32 @@ export function Cartel({ onCopilote }: Props) {
         </button>
       </div>
     </dialog>
+  );
+}
+
+/** Crédit de l'image exposée : auteur, licence et son lien, modifications, source (CC BY / BY-SA). */
+function CreditDeLImage({ id }: Readonly<{ id: string }>) {
+  const c = creditImage(id);
+  if (!c) return null;
+  return (
+    <p className="text-xs text-texte-doux">
+      Image : {c.credit} ·{" "}
+      {c.lienLicence ? (
+        <a href={c.lienLicence} target="_blank" rel="noopener noreferrer" className="underline">
+          {c.licence}
+        </a>
+      ) : (
+        c.licence
+      )}
+      {c.modifications && <> · {c.modifications}</>}
+      {c.page && (
+        <>
+          {" · "}
+          <a href={c.page} target="_blank" rel="noopener noreferrer" className="underline">
+            Fichier original
+          </a>
+        </>
+      )}
+    </p>
   );
 }

@@ -68,4 +68,24 @@ describe("Cartel", () => {
     fireEvent.click(reprendre);
     expect(screen.getByText("Œuvre ouverte : aucune")).toBeInTheDocument();
   });
+
+  it("crédite l'image : auteur, licence avec son lien, modifications et fichier original", () => {
+    monter("iphone");
+    expect(screen.getByText(/Image : Carl Berkeley/)).toHaveTextContent(
+      "Redimensionnée et convertie en WebP",
+    );
+    expect(screen.getByRole("link", { name: "CC BY-SA 2.0" })).toHaveAttribute(
+      "href",
+      "https://creativecommons.org/licenses/by-sa/2.0",
+    );
+    expect(screen.getByRole("link", { name: "Fichier original" }).getAttribute("href")).toMatch(
+      /^https:\/\/commons\.wikimedia\.org\//,
+    );
+  });
+
+  it("indique qu'une illustration est générée par IA", () => {
+    monter("fusion");
+    expect(screen.getByText(/Image : Illustration générée par IA \(ChatGPT\)/)).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Fichier original" })).not.toBeInTheDocument();
+  });
 });
