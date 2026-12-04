@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { CREDITS_IMAGES, estGenereeParIA, exigeAttribution } from "@/domain/creditsImages";
+import { BILAN, CREDITS_IMAGES, estGenereeParIA, exigeAttribution } from "@/domain/creditsImages";
 import { OEUVRES } from "@/domain/oeuvres";
 import Page from "./page";
 
@@ -35,5 +35,15 @@ describe("page des crédits", () => {
       }
       if (estGenereeParIA(c)) expect(carte).toHaveTextContent(c.outil!);
     }
+  });
+
+  it("résume les licences à partir des crédits eux-mêmes", () => {
+    expect(BILAN.wikimedia + BILAN.ia).toBe(CREDITS_IMAGES.length);
+    render(<Page />);
+    expect(
+      screen.getByText(
+        `${BILAN.wikimedia} images de Wikimedia Commons, dont ${BILAN.attribution} sous licence CC BY ou CC BY-SA, et ${BILAN.ia} illustrations générées par IA.`,
+      ),
+    ).toBeInTheDocument();
   });
 });

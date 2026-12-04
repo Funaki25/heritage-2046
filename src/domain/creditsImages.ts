@@ -27,3 +27,10 @@ export function creditImage(id: string): CreditImage | null {
 export const exigeAttribution = (c: CreditImage) => c.licence.startsWith("CC BY");
 
 export const estGenereeParIA = (c: CreditImage) => c.outil !== undefined;
+
+/** Résumé des sources et licences, calculé depuis les crédits : il reste juste si une image change. */
+export const BILAN = {
+  wikimedia: CREDITS_IMAGES.filter((c) => !estGenereeParIA(c)).length,
+  attribution: CREDITS_IMAGES.filter(exigeAttribution).length,
+  ia: CREDITS_IMAGES.filter(estGenereeParIA).length,
+};

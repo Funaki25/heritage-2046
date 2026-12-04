@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CREDITS_IMAGES, type CreditImage } from "@/domain/creditsImages";
+import { BILAN, CREDITS_IMAGES, type CreditImage } from "@/domain/creditsImages";
 import { OEUVRES } from "@/domain/oeuvres";
 import { SALLES } from "@/domain/salles";
 import { CLASSE_SIGNALETIQUE } from "@/ui/Panneau";
@@ -49,6 +49,10 @@ export default function Page() {
         <p className="text-texte-doux">
           Chaque image vient de Wikimedia Commons, du domaine public, ou a été générée par IA pour
           la salle Imaginé. Aucune image de banque d&apos;images payante.
+        </p>
+        <p>
+          {BILAN.wikimedia} images de Wikimedia Commons, dont {BILAN.attribution} sous licence CC BY
+          ou CC BY-SA, et {BILAN.ia} illustrations générées par IA.
         </p>
       </header>
       {SALLES.map((salle) => (
