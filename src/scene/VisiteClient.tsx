@@ -7,6 +7,9 @@ import { useVisite } from "@/domain/VisiteProvider";
 import { infoSalle } from "@/domain/salles";
 import { ATTRIBUT_ENTRER, Cartel, SELECTEUR_ENTRER } from "@/ui/cartel/Cartel";
 import { Copilote } from "@/ui/copilote/Copilote";
+import { useEcranTactile } from "./ecranTactile";
+import { Joystick } from "./Joystick";
+import { creerManette } from "./manette";
 import { IconeCopilote, IconeFermer } from "@/ui/copilote/IconeCopilote";
 
 // ssr: false n'est permis que dans un composant client (doc officielle Next.js) :
@@ -16,9 +19,14 @@ const Musee = dynamic(() => import("./Musee"), {
   loading: () => <p className="p-6 text-white">Chargement du musée…</p>,
 });
 
-/** Écran de visite : la 3D en plein écran et le mode d'emploi tant que la souris n'est pas capturée. */
+/**
+ * Écran de visite : la 3D en plein écran et le mode d'emploi tant qu'on n'est pas entré.
+ * Souris capturée sur ordinateur, joystick et doigt sur écran tactile.
+ */
 export function VisiteClient() {
   const [dedans, setDedans] = useState(false);
+  const tactile = useEcranTactile();
+  const [manette] = useState(creerManette);
   const [copiloteOuvert, setCopiloteOuvert] = useState(false);
   const questionDemandee = useRef(false);
   const salle = useVisite((s) => s.salle);
@@ -41,11 +49,26 @@ export function VisiteClient() {
         declencheur={SELECTEUR_ENTRER}
         onEntrer={() => setDedans(true)}
         onSortir={() => setDedans(false)}
+        tactile={tactile}
+        manette={manette}
       />
       <output className="absolute bottom-3 left-3 rounded bg-black/70 px-3 py-1 text-white">
         {lieu}
       </output>
-      {dedans && (
+      {dedans && tactile && (
+        <>
+          {/* Fiche ou copilote ouverts : le pouce sert à lire et écrire, pas à marcher. */}
+          {!oeuvreOuverte && !copiloteOuvert && <Joystick manette={manette} />}
+          <button
+            type="button"
+            onClick={() => setDedans(false)}
+            className="absolute top-3 left-3 z-10 rounded-full bg-black/70 px-3 py-1.5 text-sm font-semibold text-white"
+          >
+            Mode d&apos;emploi
+          </button>
+        </>
+      )}
+      {dedans && !tactile && (
         <div
           data-testid="viseur"
           aria-hidden="true"
@@ -67,7 +90,7 @@ export function VisiteClient() {
       {copiloteOuvert ? (
         <aside
           aria-label="Copilote"
-          className="absolute top-3 right-3 z-10 flex max-h-[calc(100dvh-1.5rem)] w-[min(24rem,calc(100vw-1.5rem))] flex-col gap-3 overflow-y-auto rounded-xl border border-bordure bg-panneau/95 p-4 text-texte"
+          className="absolute inset-x-3 bottom-3 z-30 flex max-h-[45dvh] flex-col gap-3 overflow-y-auto overscroll-contain rounded-xl border border-bordure bg-panneau/95 p-4 text-texte sm:top-3 sm:right-3 sm:bottom-auto sm:left-auto sm:max-h-[calc(100dvh-1.5rem)] sm:w-[min(24rem,calc(100vw-1.5rem))]"
         >
           <header className="flex items-center gap-3">
             <IconeCopilote className="size-9 text-imagine" />
@@ -110,16 +133,28 @@ export function VisiteClient() {
             <h1 id="comment-visiter" className="text-2xl font-semibold">
               Comment visiter
             </h1>
-            <ul className="list-disc pl-5">
-              <li>Cliquez sur « Entrer dans le musée », puis bougez la souris pour regarder.</li>
-              <li>Z Q S D (W A S D en QWERTY) ou les flèches pour marcher.</li>
-              <li>
-                Visez un tableau et cliquez (ou E) pour lire sa fiche et interroger le copilote.
-              </li>
-              <li>Échap pour libérer la souris.</li>
-            </ul>
+            {tactile ? (
+              <ul className="list-disc pl-5">
+                <li>
+                  Le joystick en bas à gauche fait marcher : poussez plus loin pour aller plus vite.
+                </li>
+                <li>Glissez le doigt sur la scène pour regarder autour de vous.</li>
+                <li>Touchez un tableau pour lire sa fiche et interroger le copilote.</li>
+              </ul>
+            ) : (
+              <ul className="list-disc pl-5">
+                <li>Cliquez sur « Entrer dans le musée », puis bougez la souris pour regarder.</li>
+                <li>Z Q S D (W A S D en QWERTY) ou les flèches pour marcher.</li>
+                <li>
+                  Visez un tableau et cliquez (ou E) pour lire sa fiche et interroger le copilote.
+                </li>
+                <li>Échap pour libérer la souris.</li>
+              </ul>
+            )}
             <button
               type="button"
+              // Sur écran tactile, pas de capture de souris : on entre directement.
+              onClick={tactile ? () => setDedans(true) : undefined}
               {...{ [ATTRIBUT_ENTRER]: "" }}
               className="rounded bg-white px-4 py-2 font-semibold text-black focus-visible:outline-2 focus-visible:outline-offset-2"
             >

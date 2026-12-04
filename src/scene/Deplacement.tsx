@@ -13,14 +13,19 @@ import {
   estChampDeSaisie,
   type Touches,
 } from "./controles";
+import type { Manette } from "./manette";
+import { actif, deplacementManette, NEUTRE } from "./tactile";
 
 export type Verrou = { isLocked: boolean };
 
 /**
- * Marche au clavier, seulement quand la souris est capturée. Mutation directe de la caméra
+ * Marche au clavier (souris capturée) ou au joystick tactile (mobile). Mutation directe de la caméra
  * dans useFrame (pas de setState), et une nouvelle image demandée tant qu'on bouge.
  */
-export function Deplacement({ controles }: Readonly<{ controles: RefObject<Verrou | null> }>) {
+export function Deplacement({
+  controles,
+  manette,
+}: Readonly<{ controles: RefObject<Verrou | null>; manette?: Manette }>) {
   const touches = useRef<Touches>({ ...AUCUNE_TOUCHE });
   const invalidate = useThree((s) => s.invalidate);
   const api = useVisiteApi();
@@ -49,11 +54,18 @@ export function Deplacement({ controles }: Readonly<{ controles: RefObject<Verro
     };
   }, [invalidate]);
 
+  // Joystick tactile : chaque mouvement du pouce relance le rendu à la demande.
+  useEffect(() => manette?.abonner(invalidate), [manette, invalidate]);
+
   useFrame((state, delta) => {
-    if (!controles.current?.isLocked || !enMouvement(touches.current)) return;
+    const auClavier = controles.current?.isLocked === true && enMouvement(touches.current);
+    const pouce = manette?.lire() ?? NEUTRE;
+    if (!auClavier && !actif(pouce)) return;
     const camera = state.camera;
     orientation.setFromQuaternion(camera.quaternion);
-    const { dx, dz } = deplacement(touches.current, orientation.y, delta);
+    const { dx, dz } = auClavier
+      ? deplacement(touches.current, orientation.y, delta)
+      : deplacementManette(pouce, orientation.y, delta);
     const position = contraindre(
       { x: camera.position.x, z: camera.position.z },
       { x: camera.position.x + dx, z: camera.position.z + dz },

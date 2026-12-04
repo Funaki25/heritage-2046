@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import type { StoreVisiteApi } from "@/domain/store";
 import { useVisiteApi, VisiteProvider } from "@/domain/VisiteProvider";
 import { Deplacement, type Verrou } from "./Deplacement";
+import { creerManette, type Manette } from "./manette";
 
 type Sonde = { camera?: Camera; store?: StoreVisiteApi };
 
@@ -21,13 +22,13 @@ function SondeScene({ z, onPret }: Readonly<{ z: number; onPret: (s: Required<So
   return null;
 }
 
-async function monter(verrouille: boolean, z = -1) {
+async function monter(verrouille: boolean, z = -1, manette?: Manette) {
   const sonde: Sonde = {};
   const controles = { current: { isLocked: verrouille } as Verrou };
   const rendu = await ReactThreeTestRenderer.create(
     <VisiteProvider>
       <SondeScene z={z} onPret={(s) => Object.assign(sonde, s)} />
-      <Deplacement controles={controles} />
+      <Deplacement controles={controles} manette={manette} />
     </VisiteProvider>,
   );
   return { rendu, sonde, controles };
@@ -98,6 +99,19 @@ describe("Deplacement", () => {
     globalThis.dispatchEvent(new Event("blur"));
     await rendu.advanceFrames(5, 0.05);
     expect(sonde.camera!.position.z).toBe(-1);
+    await rendu.unmount();
+  });
+
+  it("marche au joystick tactile sans capture de souris, et s'arrête au relâché", async () => {
+    const manette = creerManette();
+    const { rendu, sonde } = await monter(false, -1, manette);
+    manette.regler({ x: 0, y: 1 });
+    await rendu.advanceFrames(10, 0.05);
+    const apres = sonde.camera!.position.z;
+    expect(apres).toBeCloseTo(-1 - 4 * 0.5);
+    manette.regler({ x: 0, y: 0 });
+    await rendu.advanceFrames(5, 0.05);
+    expect(sonde.camera!.position.z).toBe(apres);
     await rendu.unmount();
   });
 });

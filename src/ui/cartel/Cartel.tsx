@@ -41,7 +41,7 @@ export function Cartel({ onCopilote }: Props) {
     <dialog
       open
       aria-labelledby="cartel-titre"
-      className="absolute top-3 right-auto bottom-auto left-3 z-20 m-0 flex max-h-[calc(100dvh-1.5rem)] w-[min(32rem,calc(100vw-1.5rem))] flex-col gap-3 overflow-y-auto rounded-xl border-0 border-l-4 border-solid bg-panneau/95 p-5 text-texte"
+      className="absolute top-3 right-auto bottom-auto left-3 z-20 m-0 flex max-h-[55dvh] w-[calc(100vw-1.5rem)] flex-col gap-3 overflow-y-auto overscroll-contain rounded-xl border-0 border-l-4 border-solid bg-panneau/95 p-4 text-texte sm:max-h-[calc(100dvh-1.5rem)] sm:w-[min(32rem,calc(100vw-1.5rem))] sm:p-5"
       style={{ borderLeftColor: EPOQUES[oeuvre.salle].accent }}
     >
       <p className={CLASSE_SIGNALETIQUE}>
