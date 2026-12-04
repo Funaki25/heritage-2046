@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { creerPanneau } from "./panneaux";
-import { installerCanvasFactice } from "./test/canvasFactice";
+import { installerCanvasFactice, taillePolice } from "./test/canvasFactice";
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -21,7 +21,7 @@ describe("creerPanneau", () => {
       ],
     });
     const ligne = appels.find((a) => a.methode === "fillText")!;
-    const taille = Number.parseFloat(/(\d+(?:\.\d+)?)px/.exec(ligne.police)![1]);
+    const taille = taillePolice(ligne.police);
     expect(
       Number(ligne.args[1]) + String(ligne.args[0]).length * taille * 0.55,
     ).toBeLessThanOrEqual(1024);

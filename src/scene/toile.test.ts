@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { oeuvreTest } from "@/domain/fixtures";
 import { creerAplat, creerCartel, creerRessourcesCadres } from "./toile";
-import { CHASSE_FACTICE, installerCanvasFactice } from "./test/canvasFactice";
+import { CHASSE_FACTICE, installerCanvasFactice, taillePolice } from "./test/canvasFactice";
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -39,7 +39,6 @@ describe("creerCartel", () => {
 });
 
 const NEUPULSE = "Neupulse, un bracelet issu de la recherche sur les tics";
-const taillePolice = (police: string) => Number.parseFloat(/(\d+)px/.exec(police)![1]);
 
 describe("titres longs (relecture)", () => {
   it("écrit tout le titre sur le cartel, sans dépasser la plaque", () => {
