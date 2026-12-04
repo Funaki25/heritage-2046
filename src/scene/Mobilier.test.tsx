@@ -45,11 +45,12 @@ describe("Mobilier", () => {
 });
 
 describe("Interieur", () => {
-  it("reste léger : moins de 600 objets pour tout le musée", async () => {
+  it("reste léger : au plus 175 appels de dessin pour tout le musée (255 avant GreenSkill)", async () => {
     const { rendu } = await monter(<Interieur />);
+    // Un Mesh = un appel de dessin, un InstancedMesh aussi, quel que soit son nombre d'instances.
     const meshes = rendu.scene.findAllByType("Mesh");
-    expect(meshes.length).toBeGreaterThan(200);
-    expect(meshes.length).toBeLessThan(600);
+    expect(meshes.length).toBeGreaterThan(150);
+    expect(meshes.length).toBeLessThanOrEqual(175);
     await rendu.unmount();
   });
 });

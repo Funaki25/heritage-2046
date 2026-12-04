@@ -48,23 +48,24 @@ async function monter(oeuvre: Oeuvre) {
 }
 
 describe("Cadre3D", () => {
-  it("accroche au passé un cadre doré mouluré, un passe-partout et un cartel à 1,1 m", async () => {
+  it("accroche au passé une toile contre son passe-partout et un cartel à 1,1 m", async () => {
     const { rendu, meshes } = await monter(
       oeuvreTest({ image: { ...oeuvreTest().image, src: "" } }),
     );
     const groupe = rendu.scene.children[0].instance;
     expect(groupe.position.toArray()).toEqual([-5.85, 1.7, -16.5]);
-    expect(meshes("moulure")).toHaveLength(4);
-    expect(meshes("passe-partout")).toHaveLength(1);
-    expect(meshes("lisere")).toHaveLength(0);
+    // La monture est dessinée par lots dans Montures : le cadre ne porte que toile et cartel.
+    expect(rendu.scene.findAllByType("Mesh").map((m) => m.instance.name)).toEqual([
+      "toile",
+      "cartel",
+    ]);
+    expect(meshes("toile")[0].position.z).toBeCloseTo(0.025);
     expect(1.7 + meshes("cartel")[0].position.y).toBeCloseTo(1.1);
   });
 
-  it("fait flotter les œuvres du futur, sans bord, avec un liseré lumineux", async () => {
+  it("fait flotter les œuvres du futur devant le mur", async () => {
     const { meshes } = await monter(oeuvreTest({ salle: "imagine", annee: 2040 }));
-    expect(meshes("moulure")).toHaveLength(0);
-    expect(meshes("passe-partout")).toHaveLength(0);
-    expect(meshes("lisere")).toHaveLength(1);
+    expect(meshes("toile")[0].position.z).toBeCloseTo(0.09);
   });
 
   it("affiche l'aplat sans rien charger quand l'image n'est pas renseignée", async () => {
