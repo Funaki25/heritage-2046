@@ -3,7 +3,9 @@ import { REGISTRE } from "@/domain/registre/donnees";
 import { SALLES } from "@/domain/salles";
 import type { Salle } from "@/domain/types";
 import { CLASSE_SIGNALETIQUE, Panneau } from "@/ui/Panneau";
+import { Copilote } from "@/ui/copilote/Copilote";
 import { ControleRegistre } from "@/ui/registre/ControleRegistre";
+import { VisiteProvider } from "@/domain/VisiteProvider";
 
 /** Classes écrites en entier pour que Tailwind les détecte (couleurs de palette.ts). */
 const PORTES: Record<Salle, { bordure: string; texte: string; description: string }> = {
@@ -65,6 +67,17 @@ export default function Home() {
           })}
         </ol>
       </nav>
+
+      <Panneau id="copilote" titre="Copilote de visite" surtitre="Guide IA responsable">
+        <p className="text-texte-doux">
+          Posez une question sur une œuvre : le copilote répond à partir de sa fiche, dit si
+          c&apos;est réel, en cours ou imaginé, et reconnaît quand il ne sait pas. Il marche aussi
+          sans IA.
+        </p>
+        <VisiteProvider>
+          <Copilote choixOeuvre />
+        </VisiteProvider>
+      </Panneau>
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2">
