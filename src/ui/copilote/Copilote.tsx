@@ -113,7 +113,7 @@ export function Copilote({ choixOeuvre = false, envoyer = envoyerAuServeur }: Pr
         <p className="text-sm text-texte-doux">
           {oeuvre
             ? `Œuvre regardée : ${oeuvre.titre} (${oeuvre.annee})`
-            : "Aucune œuvre regardée : visez-en une et appuyez sur E."}
+            : "Aucune œuvre ouverte : cliquez sur un tableau (ou touchez-le sur mobile) pour lire sa fiche."}
         </p>
       )}
 

@@ -22,4 +22,19 @@ describe("layout racine", () => {
       interactiveWidget: "resizes-content",
     });
   });
+
+  it("prépare un aperçu en français quand on partage le lien du musée", () => {
+    expect(String(metadata.metadataBase)).toBe("https://heritage-2046.vercel.app/");
+    expect(metadata.openGraph).toMatchObject({ locale: "fr_FR", siteName: "Héritage 2046" });
+  });
+
+  it("offre un lien d'évitement « Aller au contenu » au clavier", () => {
+    const html = renderToStaticMarkup(
+      <RootLayout params={Promise.resolve({})}>
+        <p>contenu</p>
+      </RootLayout>,
+    );
+    expect(html).toMatch(/<a href="#contenu"[^>]*>Aller au contenu<\/a>/);
+    expect(html).toMatch(/<div id="contenu" tabindex="-1"[^>]*><p>contenu<\/p><\/div>/);
+  });
 });
