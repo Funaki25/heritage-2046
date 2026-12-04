@@ -7,6 +7,10 @@ import { OEUVRES_PAR_SALLE } from "./salles";
 import { validerOeuvre } from "./validation";
 
 describe("content/oeuvres.json", () => {
+  it("garde le catalogue des œuvres non modifiable", () => {
+    expect(Object.isFrozen(OEUVRES)).toBe(true);
+  });
+
   it("contient 24 œuvres, 8 par salle, aux identifiants uniques", () => {
     expect(OEUVRES).toHaveLength(24);
     const parSalle = Object.groupBy(OEUVRES, (o) => o.salle);

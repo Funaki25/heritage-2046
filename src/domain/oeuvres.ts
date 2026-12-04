@@ -33,6 +33,10 @@ export function chargerOeuvres(donnees: unknown): Oeuvre[] {
 /** Les 24 œuvres du musée : source unique pour la scène, le cartel, la liste et le copilote. */
 export const OEUVRES: readonly Oeuvre[] = chargerOeuvres(brut);
 
+// Le catalogue est chargé une fois : un index évite de reparcourir les 24 fiches
+// à chaque cartel, chaque lien de vitrine et chaque question du copilote.
+const OEUVRE_PAR_ID = new Map(OEUVRES.map((o) => [o.id, o]));
+
 export function trouverOeuvre(id: string | null): Oeuvre | null {
-  return OEUVRES.find((o) => o.id === id) ?? null;
+  return id === null ? null : OEUVRE_PAR_ID.get(id) ?? null;
 }
