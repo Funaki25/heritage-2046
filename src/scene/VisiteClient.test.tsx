@@ -73,6 +73,12 @@ describe("VisiteClient", () => {
       "true",
     );
     expect(screen.getByLabelText("Votre question")).toBeInTheDocument();
+    // Téléphone : panneau en bas d'écran ; ordinateur : colonne à droite.
+    expect(screen.getByRole("complementary", { name: "Copilote" })).toHaveClass(
+      "bottom-3",
+      "max-h-[45dvh]",
+      "sm:top-3",
+    );
     // Le bouton est une icône de bibliothécaire-robot, nommée pour les lecteurs d'écran.
     act(() => screen.getByRole("button", { name: "Replier le copilote" }).click());
     const icone = screen.getByRole("button", { name: "Ouvrir le copilote" });
@@ -125,6 +131,10 @@ describe("VisiteClient", () => {
     act(() => screen.getByRole("button", { name: "Entrer dans le musée" }).click());
     expect(screen.getByTestId("joystick")).toBeInTheDocument();
     expect(screen.queryByTestId("viseur")).toBeNull();
+    act(() => screen.getByRole("button", { name: "Ouvrir le copilote" }).click());
+    expect(screen.queryByTestId("joystick")).toBeNull();
+    act(() => screen.getByRole("button", { name: "Replier le copilote" }).click());
+    expect(screen.getByTestId("joystick")).toBeInTheDocument();
     act(() => screen.getByRole("button", { name: "Mode d'emploi" }).click());
     expect(screen.getByRole("heading", { name: "Comment visiter" })).toBeInTheDocument();
   });

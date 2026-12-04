@@ -57,7 +57,8 @@ export function VisiteClient() {
       </output>
       {dedans && tactile && (
         <>
-          <Joystick manette={manette} />
+          {/* Fiche ou copilote ouverts : le pouce sert à lire et écrire, pas à marcher. */}
+          {!oeuvreOuverte && !copiloteOuvert && <Joystick manette={manette} />}
           <button
             type="button"
             onClick={() => setDedans(false)}
@@ -89,7 +90,7 @@ export function VisiteClient() {
       {copiloteOuvert ? (
         <aside
           aria-label="Copilote"
-          className="absolute top-3 right-3 z-10 flex max-h-[calc(100dvh-1.5rem)] w-[min(24rem,calc(100vw-1.5rem))] flex-col gap-3 overflow-y-auto rounded-xl border border-bordure bg-panneau/95 p-4 text-texte"
+          className="absolute inset-x-3 bottom-3 z-30 flex max-h-[45dvh] flex-col gap-3 overflow-y-auto overscroll-contain rounded-xl border border-bordure bg-panneau/95 p-4 text-texte sm:top-3 sm:right-3 sm:bottom-auto sm:left-auto sm:max-h-[calc(100dvh-1.5rem)] sm:w-[min(24rem,calc(100vw-1.5rem))]"
         >
           <header className="flex items-center gap-3">
             <IconeCopilote className="size-9 text-imagine" />
