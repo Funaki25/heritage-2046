@@ -102,7 +102,8 @@ export function Copilote({ choixOeuvre = false, envoyer = envoyerAuServeur }: Pr
         </p>
       )}
 
-      <div className="flex flex-wrap gap-2" aria-label="Questions à essayer" role="group">
+      <fieldset className="flex flex-wrap gap-2">
+        <legend className="mb-2 text-sm text-texte-doux">Questions à essayer</legend>
         {QUESTIONS_JURY.map((q) => (
           <button
             key={q}
@@ -114,7 +115,7 @@ export function Copilote({ choixOeuvre = false, envoyer = envoyerAuServeur }: Pr
             {q}
           </button>
         ))}
-      </div>
+      </fieldset>
 
       <form onSubmit={soumettre} className="flex flex-col gap-2">
         <label htmlFor={`${id}-q`}>Votre question</label>

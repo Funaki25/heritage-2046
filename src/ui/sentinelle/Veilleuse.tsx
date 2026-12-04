@@ -29,12 +29,26 @@ export function Veilleuse({ graine }: Props) {
   useEffect(() => {
     // Le hasard reste hors du rendu : serveur et navigateur affichent la même première mesure.
     let graineVisite = graine === undefined ? crypto.getRandomValues(new Uint32Array(1))[0] : null;
-    const id = setInterval(() => {
-      const nouvelle = graineVisite;
-      graineVisite = null;
-      setEtat((e) => avancer(nouvelle === null ? e : { ...e, graine: nouvelle }));
-    }, INTERVALLE_MS);
-    return () => clearInterval(id);
+    let id: ReturnType<typeof setInterval> | undefined;
+    const demarrer = () => {
+      id ??= setInterval(() => {
+        const nouvelle = graineVisite;
+        graineVisite = null;
+        setEtat((e) => avancer(nouvelle === null ? e : { ...e, graine: nouvelle }));
+      }, INTERVALLE_MS);
+    };
+    const arreter = () => {
+      clearInterval(id);
+      id = undefined;
+    };
+    // GreenSkill : aucune mesure ni rendu tant que l'onglet est caché.
+    const suivreVisibilite = () => (document.visibilityState === "hidden" ? arreter() : demarrer());
+    suivreVisibilite();
+    document.addEventListener("visibilitychange", suivreVisibilite);
+    return () => {
+      document.removeEventListener("visibilitychange", suivreVisibilite);
+      arreter();
+    };
   }, [graine]);
 
   useEffect(() => {

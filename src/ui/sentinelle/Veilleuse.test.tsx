@@ -79,4 +79,22 @@ describe("Veilleuse", () => {
     unmount();
     expect(vi.getTimerCount()).toBe(0);
   });
+
+  it("se met en pause quand l'onglet est caché, puis reprend (GreenSkill)", () => {
+    const changerVisibilite = (etat: "hidden" | "visible") => {
+      Object.defineProperty(document, "visibilityState", { value: etat, configurable: true });
+      act(() => {
+        document.dispatchEvent(new Event("visibilitychange"));
+      });
+    };
+    afficher();
+    changerVisibilite("hidden");
+    expect(vi.getTimerCount()).toBe(0);
+    act(() => vi.advanceTimersByTime(60_000));
+    expect(screen.getByText("Mesures en direct depuis 0 s")).toBeInTheDocument();
+    changerVisibilite("visible");
+    expect(vi.getTimerCount()).toBe(1);
+    act(() => vi.advanceTimersByTime(3000));
+    expect(screen.getByText("Mesures en direct depuis 3 s")).toBeInTheDocument();
+  });
 });
