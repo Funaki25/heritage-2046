@@ -96,9 +96,9 @@ export function VisiteClient() {
           aria-label="Ouvrir le copilote"
           title="Ouvrir le copilote"
           onClick={() => setCopiloteOuvert(true)}
-          className="absolute right-4 bottom-4 z-10 grid size-16 place-items-center rounded-full border-2 border-imagine bg-panneau text-imagine shadow-lg shadow-black/50 transition hover:scale-105"
+          className="absolute right-4 bottom-4 z-10 grid size-[4.5rem] place-items-center rounded-full border-4 border-fond bg-imagine text-fond shadow-[0_0_24px_rgba(79,216,255,0.6)] ring-2 ring-imagine transition hover:scale-105"
         >
-          <IconeCopilote className="size-10" />
+          <IconeCopilote className="size-12" />
         </button>
       )}
       {!dedans && !oeuvreOuverte && (
