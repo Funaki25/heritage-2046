@@ -24,7 +24,10 @@
 - **Sur chaque PR** ([`ci.yml`](.github/workflows/ci.yml)) : lint, format, types, tests avec couverture, build, image Docker, puis Quality Gate SonarCloud. `main` est protégée : fusion impossible si un contrôle est rouge, pas de push direct, pas de force push.
 - **Sur chaque push sur `main`** : l'usine Toyota ([`appeler-tps-challenge.yml`](.github/workflows/appeler-tps-challenge.yml)).
 - **Sécurité de la chaîne :** actions tierces épinglées par SHA, `npm ci --ignore-scripts` dans Docker, image exécutée en utilisateur non root, Dependabot, aucun secret dans le dépôt (clé du copilote en variable d'environnement).
-- **Logique pure et testée** (`src/domain`, `src/scene/*.ts`, `src/server`) séparée de l'affichage : environ 240 tests Vitest, couverture d'environ 98 %, Quality Gate vert sur chaque PR.
+- **Logique pure et testée** (`src/domain`, `src/scene/*.ts`, `src/server`) séparée de l'affichage : environ 300 tests Vitest, couverture d'environ 98 %, Quality Gate vert sur chaque PR et sur `main` toute la nuit.
+- **Heijunka, au quotidien :** une branche par lot, une dizaine de petits commits par heure, une seule fusion par heure vers h+40. Jamais de rush : le rythme est le même de 20h à 7h.
+- **Jidoka, vérifié :** la branche `ci/jidoka` contient un test qui échoue exprès. Lancée à la main sur l'usine, elle s'arrête au rouge sur le job « Tests », puis la chaîne repart au vert sur `main`. Cette branche n'est jamais fusionnée : la qualité de `main` n'a jamais été rouge.
+- **Contributions extérieures :** deux PR venues d'un fork pendant la nuit ont été relues, testées à part, puis refusées (leur test échouait). Rien n'entre sur `main` sans passer la chaîne.
 
 Détails : [README](README.md#chaîne-qualité) et [CONTRIBUTING.md](CONTRIBUTING.md).
 

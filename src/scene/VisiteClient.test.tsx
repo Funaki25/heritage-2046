@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { OEUVRES } from "@/domain/oeuvres";
 import { ETAT_INITIAL } from "@/domain/store";
@@ -79,6 +79,13 @@ describe("VisiteClient", () => {
       "max-h-[45dvh]",
       "sm:top-3",
     );
+    // Échap ailleurs ne touche pas au panneau ; Échap dedans le replie et rend le focus au bouton rond.
+    fireEvent.keyDown(document.body, { key: "Escape" });
+    expect(screen.getByRole("complementary", { name: "Copilote" })).toBeInTheDocument();
+    fireEvent.keyDown(screen.getByLabelText("Votre question"), { key: "Escape" });
+    expect(screen.queryByRole("complementary", { name: "Copilote" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Ouvrir le copilote" })).toHaveFocus();
+    act(() => screen.getByRole("button", { name: "Ouvrir le copilote" }).click());
     // Le bouton est une icône de bibliothécaire-robot, nommée pour les lecteurs d'écran.
     act(() => screen.getByRole("button", { name: "Replier le copilote" }).click());
     const icone = screen.getByRole("button", { name: "Ouvrir le copilote" });

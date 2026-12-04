@@ -60,7 +60,7 @@ docker compose up --build   # http://localhost:3000
 
 ## Images et licences
 
-Les images des œuvres **ne relèvent pas de la licence du code**. Chacune garde sa propre licence, listée dans [`content/credits-images.json`](content/credits-images.json) et affichée dans la fiche de l'œuvre (auteur, licence avec son lien, modifications, fichier original).
+Les images des œuvres **ne relèvent pas de la licence du code**. Chacune garde sa propre licence, listée dans [`content/credits-images.json`](content/credits-images.json) affichée dans la fiche de l'œuvre (auteur, licence avec son lien, modifications, fichier original), et rassemblée sur la page [Crédits des images](https://heritage-2046.vercel.app/credits).
 
 - **11 images de Wikimedia Commons** : 6 dans le domaine public ou sous CC0, 5 sous CC BY ou CC BY-SA. Elles ont été redimensionnées et converties en WebP ; les images CC BY-SA modifiées restent sous CC BY-SA.
 - **13 illustrations générées par IA** (Canva, ChatGPT, Gemini), signalées comme telles dans leur crédit et soumises aux conditions de leur outil.

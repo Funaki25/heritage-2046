@@ -109,6 +109,11 @@ function CreditDeLImage({ id }: Readonly<{ id: string }>) {
           </a>
         </>
       )}
+      {" · "}
+      {/* Nouvel onglet : la visite 3D reste ouverte derrière. */}
+      <a href="/credits" target="_blank" className="underline">
+        Tous les crédits
+      </a>
     </p>
   );
 }

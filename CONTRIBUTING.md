@@ -50,6 +50,7 @@ Ne **jamais** ajouter de `sonar-project.properties` ni d'exclusion SonarCloud : 
 3. Dans `content/oeuvres.json`, remplir `image.src`, `image.alt`, `image.credit` et `image.licence`.
 4. Dans `content/credits-images.json`, ajouter le crédit complet : `lienLicence` et `page` (obligatoires pour CC BY et CC BY-SA), `modifications` (« Redimensionnée et convertie en WebP »), ou `outil` pour une image générée par IA. Le test `creditsImages.test.ts` refuse une image sans fichier, sans texte alternatif ou sans crédit complet.
 5. `npm run dev` puis `/visite` : le tableau remplace l'aplat « Image à venir », et sa fiche affiche le crédit. Si le chemin est faux, l'aplat reste affiché : vérifier le nom du fichier.
+6. Rien d'autre à mettre à jour : la page `/credits` et son résumé (nombre d'images par source et par licence) se construisent depuis `content/credits-images.json`.
 
 ## Secrets
 

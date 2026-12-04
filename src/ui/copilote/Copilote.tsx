@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState, type FormEvent } from "react";
+import { useId, useState, type FormEvent, type KeyboardEvent } from "react";
 import { repondreSansIA } from "@/domain/copilote/sansIA";
 import { OEUVRES, trouverOeuvre } from "@/domain/oeuvres";
 import { SALLES } from "@/domain/salles";
@@ -79,6 +79,13 @@ export function Copilote({ choixOeuvre = false, envoyer = envoyerAuServeur }: Pr
     void demander(question);
   }
 
+  /** Entrée envoie, Maj+Entrée va à la ligne (comme une messagerie). */
+  function toucheQuestion(e: KeyboardEvent<HTMLTextAreaElement>) {
+    if (e.key !== "Enter" || e.shiftKey || e.nativeEvent.isComposing) return;
+    e.preventDefault();
+    void demander(question);
+  }
+
   return (
     <div className="flex flex-col gap-4">
       {choixOeuvre ? (
@@ -140,12 +147,13 @@ export function Copilote({ choixOeuvre = false, envoyer = envoyerAuServeur }: Pr
           maxLength={MAX}
           rows={2}
           onChange={(e) => setQuestion(e.target.value)}
+          onKeyDown={toucheQuestion}
           aria-describedby={`${id}-compteur`}
           className="rounded-md border border-bordure bg-fond p-2"
         />
         <div className="flex items-center justify-between gap-2">
           <span id={`${id}-compteur`} className="text-sm text-texte-doux">
-            {question.length} / {MAX} caractères
+            {question.length} / {MAX} caractères · Entrée pour envoyer
           </span>
           <button type="submit" disabled={attente || !question.trim()} className={CLASSE_BOUTON}>
             Demander
@@ -155,6 +163,16 @@ export function Copilote({ choixOeuvre = false, envoyer = envoyerAuServeur }: Pr
 
       <div aria-live="polite" className="flex flex-col gap-3">
         {attente && <p className="text-texte-doux">Le copilote cherche dans la fiche…</p>}
+        {echanges.length > 0 && (
+          <button
+            type="button"
+            onClick={() => setEchanges([])}
+            disabled={attente}
+            className={`${CLASSE_BOUTON} text-sm`}
+          >
+            Effacer la conversation
+          </button>
+        )}
         {echanges.length > 0 && (
           <ol className="flex flex-col gap-3">
             {echanges.map((e, i) => (

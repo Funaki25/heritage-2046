@@ -37,12 +37,39 @@ describe("Copilote", () => {
     });
   });
 
+  it("envoie avec Entrée et va à la ligne avec Maj+Entrée", async () => {
+    const envoyer = ia();
+    monter({ choixOeuvre: true, envoyer });
+    const champ = screen.getByLabelText("Votre question");
+    fireEvent.change(champ, { target: { value: "Qui l'a inventé ?" } });
+    fireEvent.keyDown(champ, { key: "Enter", shiftKey: true });
+    expect(envoyer).not.toHaveBeenCalled();
+    fireEvent.keyDown(champ, { key: "Enter" });
+    await waitFor(() =>
+      expect(envoyer).toHaveBeenCalledWith(
+        expect.objectContaining({ question: "Qui l'a inventé ?" }),
+      ),
+    );
+    expect(await screen.findByText("Réponse IA")).toBeInTheDocument();
+    expect(champ).toHaveValue("");
+  });
+
+  it("efface la conversation pour repartir de zéro", async () => {
+    monter({ choixOeuvre: true, envoyer: ia() });
+    expect(screen.queryByRole("button", { name: "Effacer la conversation" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: QUESTIONS_JURY[0] }));
+    expect(await screen.findByText("Réponse IA")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Effacer la conversation" }));
+    expect(screen.queryByText("Réponse IA")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Effacer la conversation" })).toBeNull();
+  });
+
   it("envoie l'œuvre choisie dans la liste sur l'accueil", async () => {
     const envoyer = ia();
     monter({ choixOeuvre: true, envoyer });
     fireEvent.change(screen.getByLabelText("Œuvre"), { target: { value: OEUVRES[20].id } });
     fireEvent.change(screen.getByLabelText("Votre question"), { target: { value: "Pourquoi ?" } });
-    expect(screen.getByText("10 / 500 caractères")).toBeInTheDocument();
+    expect(screen.getByText("10 / 500 caractères · Entrée pour envoyer")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Demander" }));
     await waitFor(() =>
       expect(envoyer).toHaveBeenCalledWith(expect.objectContaining({ oeuvreId: OEUVRES[20].id })),

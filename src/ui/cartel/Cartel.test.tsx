@@ -90,4 +90,11 @@ describe("Cartel", () => {
     expect(screen.getByText(/Image : Illustration générée par IA \(ChatGPT\)/)).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Fichier original" })).not.toBeInTheDocument();
   });
+
+  it("renvoie vers la page de tous les crédits sans quitter la visite", () => {
+    monter("iphone");
+    const lien = screen.getByRole("link", { name: "Tous les crédits" });
+    expect(lien).toHaveAttribute("href", "/credits");
+    expect(lien).toHaveAttribute("target", "_blank");
+  });
 });
