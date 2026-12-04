@@ -42,4 +42,13 @@ describe("page d'accueil", () => {
       "/visite",
     );
   });
+
+  it("présente le copilote de visite, utilisable sans quitter l'accueil", () => {
+    render(<Home />);
+    const copilote = screen.getByRole("region", { name: "Copilote de visite" });
+    expect(within(copilote).getByLabelText("Œuvre")).toBeInTheDocument();
+    expect(
+      within(copilote).getByRole("button", { name: "Qui a gagné le Mondial 2038 ?" }),
+    ).toBeInTheDocument();
+  });
 });

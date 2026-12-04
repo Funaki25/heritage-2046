@@ -74,7 +74,7 @@ describe("décor", () => {
   it("fonctionne sans textures et libère ses ressources", async () => {
     installerCanvasFactice();
     const rendu = await ReactThreeTestRenderer.create(<Decor />);
-    expect(rendu.scene.findAllByType("Mesh").length).toBe(
+    expect(rendu.scene.findAllByType("Mesh")).toHaveLength(
       piecesDecor().length + enseignes().length,
     );
     await rendu.unmount();

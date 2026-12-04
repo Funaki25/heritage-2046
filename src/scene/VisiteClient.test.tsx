@@ -55,4 +55,20 @@ describe("VisiteClient", () => {
     );
     expect(screen.getByRole("status")).toHaveTextContent("Salle Imaginé");
   });
+
+  it("ouvre et replie le copilote, à droite de la scène", () => {
+    render(
+      <VisiteProvider>
+        <VisiteClient />
+      </VisiteProvider>,
+    );
+    const bouton = screen.getByRole("button", { name: "Ouvrir le copilote" });
+    expect(bouton).toHaveAttribute("aria-expanded", "false");
+    act(() => bouton.click());
+    expect(screen.getByRole("button", { name: "Replier le copilote" })).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+    expect(screen.getByLabelText("Votre question")).toBeInTheDocument();
+  });
 });

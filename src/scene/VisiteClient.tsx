@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useVisite } from "@/domain/VisiteProvider";
 import { infoSalle } from "@/domain/salles";
+import { Copilote } from "@/ui/copilote/Copilote";
 
 const ID_ENTRER = "entrer-musee";
 
@@ -18,6 +19,7 @@ const Musee = dynamic(() => import("./Musee"), {
 /** Écran de visite : la 3D en plein écran et le mode d'emploi tant que la souris n'est pas capturée. */
 export function VisiteClient() {
   const [dedans, setDedans] = useState(false);
+  const [copiloteOuvert, setCopiloteOuvert] = useState(false);
   const salle = useVisite((s) => s.salle);
   const lieu = salle ? `Salle ${infoSalle(salle).nom}` : "Entrée ou couloir";
 
@@ -31,6 +33,25 @@ export function VisiteClient() {
       <output className="absolute bottom-3 left-3 rounded bg-black/70 px-3 py-1 text-white">
         {lieu}
       </output>
+      <aside
+        aria-label="Copilote"
+        className="absolute top-3 right-3 z-10 flex max-h-[calc(100dvh-1.5rem)] w-[min(24rem,calc(100vw-1.5rem))] flex-col gap-3 overflow-y-auto rounded-xl border border-bordure bg-panneau/95 p-4 text-texte"
+      >
+        <button
+          type="button"
+          aria-expanded={copiloteOuvert}
+          aria-controls="copilote-visite"
+          onClick={() => setCopiloteOuvert((o) => !o)}
+          className="self-end text-sm font-semibold underline"
+        >
+          {copiloteOuvert ? "Replier le copilote" : "Ouvrir le copilote"}
+        </button>
+        {copiloteOuvert && (
+          <div id="copilote-visite">
+            <Copilote />
+          </div>
+        )}
+      </aside>
       {!dedans && (
         <div className="absolute inset-0 flex items-center justify-center bg-black/70 p-6">
           <section

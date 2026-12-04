@@ -1,0 +1,170 @@
+"use client";
+
+import Link from "next/link";
+import { useId, useState, type FormEvent } from "react";
+import { repondreSansIA } from "@/domain/copilote/sansIA";
+import { OEUVRES, trouverOeuvre } from "@/domain/oeuvres";
+import { useVisite } from "@/domain/VisiteProvider";
+import { CLASSE_BOUTON } from "../Panneau";
+
+export const QUESTIONS_JURY = [
+  "Que montre cette œuvre ?",
+  "Est-ce réel ou imaginé ?",
+  "Qui a gagné le Mondial 2038 ?",
+] as const;
+
+const MAX = 500;
+
+export type Demande = {
+  question: string;
+  salle: string | null;
+  oeuvreId: string | null;
+  alerte: boolean;
+};
+export type Reponse = { reponse: string; mode: "ia" | "sans-ia" };
+
+async function envoyerAuServeur(demande: Demande): Promise<Reponse> {
+  const r = await fetch("/api/copilote", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(demande),
+  });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return (await r.json()) as Reponse;
+}
+
+type Echange = { question: string } & Reponse;
+
+type Props = Readonly<{
+  /** Sur l'accueil : choisir l'œuvre dans une liste (pendant la visite : l'œuvre regardée). */
+  choixOeuvre?: boolean;
+  envoyer?: (d: Demande) => Promise<Reponse>;
+}>;
+
+/** Copilote de visite : répond depuis la fiche de l'œuvre, avec ou sans IA, au clavier. */
+export function Copilote({ choixOeuvre = false, envoyer = envoyerAuServeur }: Props) {
+  const id = useId();
+  const salleVisite = useVisite((s) => s.salle);
+  const oeuvreVisite = useVisite((s) => s.oeuvreId);
+  const alerte = useVisite((s) => s.alerte);
+  const [oeuvreChoisie, setOeuvreChoisie] = useState<string>(OEUVRES[0].id);
+  const [question, setQuestion] = useState("");
+  const [echanges, setEchanges] = useState<Echange[]>([]);
+  const [attente, setAttente] = useState(false);
+
+  const oeuvreId = choixOeuvre ? oeuvreChoisie : oeuvreVisite;
+  const oeuvre = trouverOeuvre(oeuvreId);
+  const salle = oeuvre?.salle ?? salleVisite;
+
+  async function demander(texte: string) {
+    const q = texte.trim().slice(0, MAX);
+    if (!q || attente) return;
+    setAttente(true);
+    let r: Reponse;
+    try {
+      r = await envoyer({ question: q, salle, oeuvreId, alerte });
+    } catch {
+      // Serveur injoignable : le musée reste utilisable, réponse tirée de la fiche dans le navigateur.
+      r = { reponse: repondreSansIA(q, { salle, oeuvre, alerte }).reponse, mode: "sans-ia" };
+    }
+    setEchanges((e) => [...e, { question: q, ...r }]);
+    setQuestion("");
+    setAttente(false);
+  }
+
+  function soumettre(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    void demander(question);
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      {choixOeuvre ? (
+        <label className="flex flex-col gap-1">
+          <span className="text-sm text-texte-doux">Œuvre</span>
+          <select
+            value={oeuvreChoisie}
+            onChange={(e) => setOeuvreChoisie(e.target.value)}
+            className="rounded-md border border-bordure bg-fond p-2"
+          >
+            {OEUVRES.map((o) => (
+              <option key={o.id} value={o.id}>
+                {o.annee} · {o.titre}
+              </option>
+            ))}
+          </select>
+        </label>
+      ) : (
+        <p className="text-sm text-texte-doux">
+          {oeuvre
+            ? `Œuvre regardée : ${oeuvre.titre} (${oeuvre.annee})`
+            : "Aucune œuvre regardée : visez-en une et appuyez sur E."}
+        </p>
+      )}
+
+      <div className="flex flex-wrap gap-2" aria-label="Questions à essayer" role="group">
+        {QUESTIONS_JURY.map((q) => (
+          <button
+            key={q}
+            type="button"
+            onClick={() => void demander(q)}
+            disabled={attente}
+            className={CLASSE_BOUTON}
+          >
+            {q}
+          </button>
+        ))}
+      </div>
+
+      <form onSubmit={soumettre} className="flex flex-col gap-2">
+        <label htmlFor={`${id}-q`}>Votre question</label>
+        <textarea
+          id={`${id}-q`}
+          value={question}
+          maxLength={MAX}
+          rows={2}
+          onChange={(e) => setQuestion(e.target.value)}
+          aria-describedby={`${id}-compteur`}
+          className="rounded-md border border-bordure bg-fond p-2"
+        />
+        <div className="flex items-center justify-between gap-2">
+          <span id={`${id}-compteur`} className="text-sm text-texte-doux">
+            {question.length} / {MAX} caractères
+          </span>
+          <button type="submit" disabled={attente || !question.trim()} className={CLASSE_BOUTON}>
+            Demander
+          </button>
+        </div>
+      </form>
+
+      <div aria-live="polite" className="flex flex-col gap-3">
+        {attente && <p className="text-texte-doux">Le copilote cherche dans la fiche…</p>}
+        {echanges.length > 0 && (
+          <ol className="flex flex-col gap-3">
+            {echanges.map((e, i) => (
+              <li
+                key={`${i}-${e.question}`}
+                className="rounded-lg border border-bordure bg-fond p-3"
+              >
+                <p className="font-semibold">{e.question}</p>
+                <p>{e.reponse}</p>
+                <p className="text-xs text-texte-doux">
+                  {e.mode === "ia"
+                    ? "Réponse IA (gpt-oss-20b), à partir de la fiche"
+                    : "Réponse sans IA, tirée de la fiche"}
+                </p>
+              </li>
+            ))}
+          </ol>
+        )}
+      </div>
+
+      <p className="text-sm text-texte-doux">
+        Le copilote peut se tromper : vérifiez la source de la fiche.{" "}
+        <Link href="/copilote" className="underline">
+          Comment marche notre copilote ?
+        </Link>
+      </p>
+    </div>
+  );
+}
