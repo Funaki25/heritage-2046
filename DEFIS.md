@@ -2,7 +2,7 @@
 
 Équipe **MM Restaurant**, Nuit de l'Info 2026. Pour chaque défi : ce que nous avons fait, où le voir, comment le tester, et où se trouve la preuve dans le code.
 
-- **Application en ligne :** _à compléter (lien de l'hébergement)_
+- **Application en ligne :** https://heritage-2046.vercel.app/
 - **Code source :** https://github.com/Funaki25/heritage-2046
 
 | Défi                                                          | Où le voir                                    | En une phrase                                                                                            |
@@ -73,7 +73,7 @@ Accueil, panneau « Copilote de visite », choisir une œuvre puis cliquer sur l
 
 ## Ctrl+Alt+Lab : la Veilleuse
 
-**Lien direct :** `/sentinelle` (accessible depuis l'accueil, panneau « La Veilleuse »).
+**Lien direct :** https://heritage-2046.vercel.app/sentinelle (accessible depuis l'accueil, panneau « La Veilleuse »).
 
 **En 3 phrases :** la Veilleuse est une borne fine posée à côté de la vitrine de la base lunaire, au fond de la salle Imaginé du musée (fiction 2040). Elle mesure en continu la lumière (lux) et l'humidité relative (%) autour de la maquette, car trop de lumière décolore les matériaux et un air trop sec ou trop humide les fissure ou les fait moisir. Au-delà de 150 lux, ou hors de 40 à 60 % d'humidité, elle déclenche une alerte : la vitrine s'assombrit pour protéger la maquette et le copilote est prévenu.
 
