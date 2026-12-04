@@ -13,7 +13,8 @@ const GROUPES = [...new Set([...PIECES, ...ENSEIGNES].map((p) => p.groupe))];
 
 function creerRessourcesDecor(textures?: Textures) {
   const rubalise = textures?.rubalise.clone() ?? null;
-  rubalise?.repeat.set(12, 1);
+  // Bande de 3 × 0,07 m et motif 256 × 32 px (8:1) : 5 répétitions gardent les rayures droites.
+  rubalise?.repeat.set(5, 1);
   const materiaux: Record<MateriauDecor, MeshStandardMaterial> = {
     creme: new MeshStandardMaterial({ color: "#efe6d2", roughness: 0.7 }),
     metal: new MeshStandardMaterial({ color: "#6f7378", metalness: 0.7, roughness: 0.35 }),
@@ -60,10 +61,10 @@ export function Decor({ textures }: Readonly<{ textures?: Textures }>) {
     <group name="decor">
       {GROUPES.map((groupe) => (
         <group key={groupe} name={groupe}>
-          {PIECES.map((p, i) =>
+          {PIECES.map((p) =>
             p.groupe === groupe ? (
               <mesh
-                key={`p${i}`}
+                key={`${p.nom}-${p.position.join()}`}
                 name={p.nom}
                 geometry={r.boite}
                 material={r.materiaux[p.materiau]}
@@ -76,7 +77,7 @@ export function Decor({ textures }: Readonly<{ textures?: Textures }>) {
           {ENSEIGNES.map((e, i) =>
             e.groupe === groupe ? (
               <mesh
-                key={`e${i}`}
+                key={`${e.nom}-${e.position.join()}`}
                 name={e.nom}
                 geometry={r.plan}
                 material={r.panneaux[i]}

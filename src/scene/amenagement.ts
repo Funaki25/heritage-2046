@@ -201,7 +201,12 @@ function enseignesEntree(): Enseigne[] {
         lignes: [
           { texte: "Comment visiter", couleur: TEXTE, taille: 64 },
           { texte: "Bougez la souris pour regarder.", couleur: "#bdb5a6", taille: 40, poids: 400 },
-          { texte: "Z Q S D ou flèches pour marcher.", couleur: "#bdb5a6", taille: 40, poids: 400 },
+          {
+            texte: "ZQSD (WASD en QWERTY) ou flèches pour marcher.",
+            couleur: "#bdb5a6",
+            taille: 40,
+            poids: 400,
+          },
           { texte: "Échap pour libérer la souris.", couleur: "#bdb5a6", taille: 40, poids: 400 },
         ],
       },

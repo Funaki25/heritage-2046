@@ -1,5 +1,5 @@
 import ReactThreeTestRenderer from "@react-three/test-renderer";
-import type { Material, Mesh } from "three";
+import type { Material, Mesh, MeshStandardMaterial } from "three";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Decor } from "./Decor";
 import { enseignes, piecesDecor } from "./amenagement";
@@ -35,6 +35,19 @@ describe("décor", () => {
       rendu.scene.findAllByType("Mesh").map((m) => (m.instance as Mesh).material as Material),
     );
     expect(materiaux.size).toBeLessThan(30);
+    await rendu.unmount();
+  });
+
+  it("donne des noms uniques aux enseignes et rayures droites à la rubalise (relecture)", async () => {
+    const cles = [...piecesDecor(), ...enseignes()].map((p) => `${p.nom}-${p.position.join()}`);
+    expect(new Set(cles).size).toBe(cles.length);
+    installerCanvasFactice();
+    const rendu = await ReactThreeTestRenderer.create(<Decor textures={creerTextures()} />);
+    const bande = rendu.scene.findAll((n) => n.instance.name === "rubalise")[0].instance as Mesh;
+    const carte = (bande.material as MeshStandardMaterial).map!;
+    const ratioTuile = bande.scale.x / carte.repeat.x / bande.scale.y;
+    expect(ratioTuile).toBeGreaterThan(7);
+    expect(ratioTuile).toBeLessThan(10);
     await rendu.unmount();
   });
 
