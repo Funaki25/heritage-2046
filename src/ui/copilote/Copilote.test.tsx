@@ -72,7 +72,7 @@ describe("Copilote", () => {
       .fn<(d: Demande) => Promise<Reponse>>()
       .mockRejectedValue(new Error("hors ligne"));
     monter({ envoyer });
-    expect(screen.getByText(/Aucune œuvre regardée/)).toBeInTheDocument();
+    expect(screen.getByText(/Aucune œuvre ouverte.*touchez-le sur mobile/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: QUESTIONS_JURY[2] }));
     expect(await screen.findByText(/^Je ne sais pas/)).toBeInTheDocument();
     expect(screen.getByText("Réponse sans IA, tirée de la fiche")).toBeInTheDocument();
