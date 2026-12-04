@@ -5,6 +5,28 @@ import { installerCanvasFactice } from "./test/canvasFactice";
 afterEach(() => vi.restoreAllMocks());
 
 describe("creerPanneau", () => {
+  it("réduit une ligne trop longue pour qu'elle tienne dans le panneau (relecture)", () => {
+    const { appels } = installerCanvasFactice();
+    creerPanneau({
+      largeur: 1024,
+      hauteur: 220,
+      fond: "#000",
+      lignes: [
+        {
+          texte:
+            "Réalisé 2006-2025   →   En cours 2026   →   Imaginé 2027-2046 et encore plus loin",
+          couleur: "#fff",
+          taille: 60,
+        },
+      ],
+    });
+    const ligne = appels.find((a) => a.methode === "fillText")!;
+    const taille = Number.parseFloat(/(\d+(?:\.\d+)?)px/.exec(ligne.police)![1]);
+    expect(
+      Number(ligne.args[1]) + String(ligne.args[0]).length * taille * 0.55,
+    ).toBeLessThanOrEqual(1024);
+  });
+
   it("écrit chaque ligne et dessine les bandes de la frise", () => {
     const { appels } = installerCanvasFactice();
     const t = creerPanneau({

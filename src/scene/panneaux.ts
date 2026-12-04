@@ -1,4 +1,5 @@
 import { CanvasTexture, SRGBColorSpace } from "three";
+import { mettreEnPage, type Mesure } from "./miseEnPage";
 
 const POLICE = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
 
@@ -30,13 +31,29 @@ export function creerPanneau(o: OptionsPanneau): CanvasTexture {
     });
     ctx.textAlign = o.centre ? "center" : "left";
     ctx.textBaseline = "middle";
-    const x = o.centre ? o.largeur / 2 : o.hauteur * 0.15;
-    const total = o.lignes.reduce((s, l) => s + l.taille * 1.3, 0);
+    const marge = o.hauteur * 0.15;
+    const x = o.centre ? o.largeur / 2 : marge;
+    // Chaque ligne est réduite si besoin pour tenir entre les marges (police système variable).
+    const ajustees = o.lignes.map((l) => {
+      const poids = l.poids ?? 600;
+      const mesurer: Mesure = (texte, taille) => {
+        ctx.font = `${poids} ${taille}px ${POLICE}`;
+        return ctx.measureText(texte).width;
+      };
+      const { taille, lignes } = mettreEnPage(l.texte, mesurer, {
+        largeurMax: o.largeur - 2 * marge,
+        tailleMax: l.taille,
+        tailleMin: Math.max(8, Math.round(l.taille / 3)),
+        maxLignes: 1,
+      });
+      return { ...l, poids, taille, texte: lignes[0] ?? "" };
+    });
+    const total = ajustees.reduce((s, l) => s + l.taille * 1.3, 0);
     let y = (o.hauteur - total) / 2;
-    for (const l of o.lignes) {
+    for (const l of ajustees) {
       y += (l.taille * 1.3) / 2;
       ctx.fillStyle = l.couleur;
-      ctx.font = `${l.poids ?? 600} ${l.taille}px ${POLICE}`;
+      ctx.font = `${l.poids} ${l.taille}px ${POLICE}`;
       ctx.fillText(l.texte, x, y);
       y += (l.taille * 1.3) / 2;
     }
