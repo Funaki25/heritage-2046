@@ -2,4 +2,4 @@
 export const URL_SITE = "https://heritage-2046.vercel.app";
 
 /** Pages publiques, de la plus importante à la moins importante. */
-export const PAGES_PUBLIQUES = ["/", "/visite", "/copilote", "/sentinelle"] as const;
+export const PAGES_PUBLIQUES = ["/", "/visite", "/copilote", "/sentinelle", "/credits"] as const;
