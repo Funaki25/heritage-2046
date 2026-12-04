@@ -18,4 +18,8 @@ describe("globals.css et palette.ts", () => {
       expect(variable(`${salle}-doux`)).toBe(e.accentDoux);
     }
   });
+
+  it("déclare une page sombre, pour que les menus natifs ne soient pas clairs et illisibles", () => {
+    expect(css).toMatch(/color-scheme:\s*dark/);
+  });
 });
