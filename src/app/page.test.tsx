@@ -60,4 +60,20 @@ describe("page d'accueil", () => {
       "sm:w-auto",
     );
   });
+
+  it("relie en pied de page le copilote, les crédits des images et le code source", () => {
+    render(<Home />);
+    const pied = screen.getByRole("contentinfo");
+    expect(
+      within(pied).getByRole("link", { name: "Comment marche notre copilote ?" }),
+    ).toHaveAttribute("href", "/copilote");
+    expect(within(pied).getByRole("link", { name: "Crédits des images" })).toHaveAttribute(
+      "href",
+      "/credits",
+    );
+    expect(within(pied).getByRole("link", { name: "Code source" })).toHaveAttribute(
+      "href",
+      "https://github.com/Funaki25/heritage-2046",
+    );
+  });
 });
