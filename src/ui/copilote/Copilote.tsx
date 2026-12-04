@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useId, useState, type FormEvent } from "react";
 import { repondreSansIA } from "@/domain/copilote/sansIA";
 import { OEUVRES, trouverOeuvre } from "@/domain/oeuvres";
+import { SALLES } from "@/domain/salles";
 import { useVisite } from "@/domain/VisiteProvider";
 import { CLASSE_BOUTON } from "../Panneau";
 import { Ecriture } from "./Ecriture";
@@ -83,17 +84,30 @@ export function Copilote({ choixOeuvre = false, envoyer = envoyerAuServeur }: Pr
       {choixOeuvre ? (
         <label className="flex flex-col gap-1">
           <span className="text-sm text-texte-doux">Œuvre</span>
-          <select
-            value={oeuvreChoisie}
-            onChange={(e) => setOeuvreChoisie(e.target.value)}
-            className="rounded-md border border-bordure bg-fond p-2"
-          >
-            {OEUVRES.map((o) => (
-              <option key={o.id} value={o.id}>
-                {o.annee} · {o.titre}
-              </option>
-            ))}
-          </select>
+          <span className="relative">
+            <select
+              value={oeuvreChoisie}
+              onChange={(e) => setOeuvreChoisie(e.target.value)}
+              className="w-full cursor-pointer appearance-none rounded-md border border-bordure bg-fond p-2 pr-9 hover:border-texte-doux"
+            >
+              {SALLES.map((salle) => (
+                <optgroup key={salle.id} label={`Salle ${salle.nom}`}>
+                  {OEUVRES.filter((o) => o.salle === salle.id).map((o) => (
+                    <option key={o.id} value={o.id}>
+                      {o.annee} · {o.titre}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+            <svg
+              viewBox="0 0 20 20"
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-texte-doux"
+            >
+              <path d="M5.5 7.5 10 12l4.5-4.5" stroke="currentColor" fill="none" strokeWidth={2} />
+            </svg>
+          </span>
         </label>
       ) : (
         <p className="text-sm text-texte-doux">

@@ -16,6 +16,18 @@
   --color-imagine-doux: #141c3a;
 }
 
+:root {
+  /* Page sombre : le navigateur dessine aussi ses contrôles natifs (menus déroulants,
+     barres de défilement) en sombre, au lieu de couleurs claires illisibles. */
+  color-scheme: dark;
+}
+
+option,
+optgroup {
+  background: var(--color-panneau);
+  color: var(--color-texte);
+}
+
 body {
   background: var(--color-fond);
   color: var(--color-texte);

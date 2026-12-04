@@ -102,4 +102,15 @@ describe("Copilote", () => {
     expect(await screen.findByText(/^Je ne sais pas/)).toBeInTheDocument();
     espion.mockRestore();
   });
+
+  it("range les œuvres de la liste par salle", () => {
+    monter({ choixOeuvre: true, envoyer: ia() });
+    const groupes = screen.getByLabelText("Œuvre").querySelectorAll("optgroup");
+    expect([...groupes].map((g) => g.label)).toEqual([
+      "Salle Réalisé",
+      "Salle En cours",
+      "Salle Imaginé",
+    ]);
+    for (const g of groupes) expect(g.querySelectorAll("option")).toHaveLength(8);
+  });
 });
